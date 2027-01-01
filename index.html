@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Carl Justin Lumanglas</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Carl Justin Lumanglas is a software developer in Oriental Mindoro, Philippines. He builds web systems, Android apps and tools for other developers.">
+<link rel="canonical" href="https://cjustindevs.github.io/">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Carl Justin Lumanglas">
+<meta property="og:description" content="Software developer in Oriental Mindoro, Philippines. Web systems, Android apps and tools for other developers.">
+<meta property="og:url" content="https://cjustindevs.github.io/">
+<meta property="og:image" content="https://cjustindevs.github.io/img/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+@font-face{font-family:Geist;src:url(font/geist.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Geist Mono";src:url(font/geistmono.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{--ink:#0a0a0a;--soft:#5c5c5c;--line:#dcdcdc;--pad:clamp(20px,4vw,56px);--side:216px;--w:216px}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px;-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--ink);color-scheme:light;font:400 17px/1.55 Geist,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,dl,dd{margin:0}ul{padding:0;list-style:none}
+h1,h2,h3,.tools .rows b,.visit b{font-family:"Geist Mono",ui-monospace,Menlo,monospace}
+h1,h2,h3{font-weight:420;letter-spacing:-.065em;line-height:1.04;text-wrap:balance}
+h2{font-size:clamp(34px,4.7vw,64px)}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:.22em}
+img,video{display:block;max-width:100%}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+:focus-visible{outline:3px solid #2b4bff;outline-offset:3px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;background:var(--ink);color:#fff;text-decoration:none;font-weight:560;border:1px solid var(--ink);transition:background .2s,color .2s}
+.btn:hover{background:#fff;color:var(--ink)}
+.btn.line{background:none;color:inherit;border-color:currentColor}.btn.line:hover{background:var(--ink);color:#fff}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.side{position:fixed;z-index:20;inset:0 auto 0 0;width:var(--side);padding:30px 0 28px 30px;display:flex;flex-direction:column;background:#fff;font-size:15px}
+.side .me{font-weight:640;letter-spacing:-.02em;text-decoration:none;line-height:1.2;font-size:17px}
+.side nav{margin-top:44px;display:grid;gap:2px}
+.side nav a{text-decoration:none;color:var(--soft);padding:7px 0;display:flex;align-items:center;gap:10px;transition:color .2s}
+.side nav a::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--ink);transform:scale(.28);transition:transform .35s cubic-bezier(.2,1.6,.4,1)}
+.side nav a:hover,.side nav a.on{color:var(--ink)}.side nav a.on{font-weight:620}.side nav a.on::before{transform:scale(1)}
+.side footer{margin-top:auto;color:var(--soft);display:grid;gap:10px;line-height:1.4}
+.side footer a{color:var(--ink);width:max-content}
+.menu{display:none}
+main{margin-left:var(--side)}
+@media(max-width:1000px){:root{--w:0px}
+ main{margin-left:0}
+ .side{inset:0 0 auto 0;width:auto;height:60px;padding:0 var(--pad);flex-direction:row;align-items:center;justify-content:space-between}
+ .side footer,.br{display:none}
+ .menu{display:block;min-height:44px;padding-left:20px;font-weight:600;font-size:16px}
+ .side nav{position:absolute;inset:60px 0 auto;margin:0;background:#fff;padding:6px var(--pad) 26px;gap:0;visibility:hidden;opacity:0;transform:translateY(-8px);transition:opacity .2s,transform .2s,visibility .2s;border-bottom:1px solid var(--ink)}
+ .side.open nav{visibility:visible;opacity:1;transform:none}
+ .side nav a{font-size:30px;font-weight:600;letter-spacing:-.03em;padding:8px 0;color:var(--ink);gap:16px}
+ .side nav a::before{width:12px;height:12px}
+}
+</style>
+<header class="side" id="side">
+  <a class="me" href="#top">Carl Justin <br class="br">Lumanglas</a>
+  <button class="menu" id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav id="nav" aria-label="Sections">
+    <a href="#work">Work</a><a href="#about">About</a><a href="#tools">Tools</a><a href="#certificates">Certificates</a><a href="#contact">Contact</a>
+  </nav>
+  <footer><span><span id="clock">Philippines</span></span><a href="https://github.com/cjustindevs">GitHub</a></footer>
+</header>
+
+<main id="top">
+<style>
+.hero{position:relative;height:100vh;height:100svh;min-height:680px;max-height:1080px;overflow:hidden}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y}
+.hero h1{position:absolute;z-index:1;left:var(--pad);top:clamp(26px,4.4vh,48px);white-space:nowrap;font-size:calc((100vw - var(--w) - 2*var(--pad))/11.85);line-height:1;letter-spacing:-.07em;font-weight:400;pointer-events:none}
+.man{position:absolute;z-index:2;bottom:4.5%;left:38%;height:78%;width:auto;max-width:none;pointer-events:none;user-select:none}
+.floor{position:absolute;z-index:1;left:34%;bottom:2.6%;width:34%;height:6%;background:radial-gradient(closest-side,#0006,#0001 55%,#0000);pointer-events:none}
+.intro{position:absolute;z-index:3;left:var(--pad);bottom:7%;width:min(31%,380px);display:grid;gap:24px}
+.intro p{font-size:clamp(18px,1.45vw,22px);line-height:1.42;text-wrap:pretty}
+.intro div{display:flex;flex-wrap:wrap;gap:10px}
+.pick{position:absolute;z-index:3;right:var(--pad);bottom:5.5%;width:44%;display:grid;gap:10px;justify-items:end;text-align:right}
+.pick ul{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:0 20px}
+.pick a{display:flex;align-items:center;min-height:44px;font-weight:520;text-decoration:none;position:relative}
+.pick a::after{content:"";position:absolute;left:0;right:0;bottom:8px;height:2px;background:var(--ink);transform:scaleX(0);transform-origin:left;transition:transform .3s}
+.pick a:hover::after{transform:none}
+@media(min-width:761px){.hero h1 br{display:none}}
+@media(max-width:1000px){.hero h1{top:78px}.man{left:36%}.floor{left:31%}}
+@media(max-width:760px){
+ .hero{height:auto;max-height:none;min-height:0;padding:76px 0 40px;display:flex;flex-direction:column}
+ .hero h1{position:relative;left:auto;top:auto;padding:0 var(--pad);font-size:calc((100vw - 2*var(--pad))/5.95)}
+ .stage{position:relative;height:clamp(400px,112vw,620px);margin-top:-14px}
+ .man{left:calc(var(--pad) - 4px);height:92%;bottom:4%}.floor{left:-4%;width:62%;bottom:1.5%}
+ .pick{position:relative;right:auto;bottom:auto;width:auto;padding:0 var(--pad);justify-items:start;text-align:left;gap:2px}
+ .pick ul{justify-content:flex-start;gap:0 18px;order:-1}
+ .intro{position:relative;left:auto;bottom:auto;width:auto;padding:30px var(--pad) 0}
+}
+</style>
+<section class="hero" id="hero" aria-label="Introduction">
+  <h1>Carl Justin <br>Lumanglas</h1>
+  <div class="stage" id="stage">
+    <canvas id="wall" aria-hidden="true"></canvas>
+    <div class="floor"></div>
+    <img class="man" src="img/carl.webp" width="346" height="1052" alt="Carl Justin standing in silhouette with an iced coffee, looking toward a field of moving dots">
+  </div>
+  <nav class="pick" aria-label="Projects"><ul><li><a href="#brokewhy">brokewhy</a></li><li><a href="#leakwhy">leakwhy</a></li><li><a href="#compass">COMPASS</a></li><li><a href="#nudge">Nudge</a></li><li><a href="#vyron">VYRON</a></li><li><a href="#stpaul">St. Paul</a></li></ul></nav>
+  <div class="intro">
+    <p>Software developer in Oriental Mindoro, Philippines. I build whole systems, from the database to the screens people use every day.</p>
+    <div><a class="btn" href="#work">See my work</a><button class="btn line" data-copy>Copy email</button></div>
+  </div>
+</section>
+
+<style>
+.panel{--g:#fff;--t:#0a0a0a;background:var(--g);color:var(--t);display:grid;grid-template-columns:minmax(0,6fr) minmax(0,7fr);gap:clamp(28px,4vw,64px);padding:clamp(44px,6vw,84px) 0 clamp(44px,6vw,84px) var(--pad);overflow:hidden;align-items:center}
+.panel h3{font-size:clamp(52px,6.4vw,104px);letter-spacing:-.07em;font-weight:440;margin-left:-.05em}
+.panel .say{font-size:clamp(19px,1.7vw,24px);line-height:1.38;margin-top:24px;max-width:25em;text-wrap:pretty}
+.panel .more{margin-top:18px;max-width:31em}
+.panel .with{margin-top:26px;padding-top:14px;border-top:1px solid color-mix(in srgb,currentColor 35%,transparent);max-width:31em;font-size:16px}
+.panel .btn{margin-top:26px;background:var(--t);color:var(--g);border-color:var(--t)}.panel .btn:hover{background:transparent;color:var(--t)}
+.shot{position:relative;align-self:center}
+.shot .wide{width:100%;height:auto;box-shadow:0 30px 60px -20px #0007}
+.shot .tel{border:7px solid #0a0a0a;border-radius:30px;height:auto;box-shadow:0 26px 50px -18px #0008}
+@media(min-width:1001px) and (min-height:800px){
+ .panel{position:sticky;top:0;min-height:100vh;box-shadow:0 -14px 40px -24px #0004}
+}
+.chart{margin-top:28px;max-width:31em;display:grid;gap:10px}
+.chart p{font-size:16px}
+.chart div{display:grid;grid-template-columns:6em 1fr;align-items:center;font-weight:600}
+.chart b{display:block;height:34px;background:var(--t);color:var(--g);padding:0 10px;line-height:34px;text-align:right;font-weight:640}
+.chart div+div b{background:color-mix(in srgb,var(--t) 42%,transparent);color:var(--t)}
+.compass{--g:#007a42;--t:#fff}@media(min-width:1001px){.compass h3{font-size:min(6.4vw,104px)}}.compass .wide{width:94%;margin-left:6%}.compass .tel{position:absolute;left:0;bottom:-9%;width:25%;border-radius:22px;border-width:5px}
+.broke{--g:#2b3bff;--t:#fff}.leak{--g:#ff5b2b;--t:#0a0a0a}
+.nudge{--g:#ffd12e;--t:#0a0a0a;padding-block:0}.nudge>div:first-child{padding-block:clamp(44px,6vw,84px)}
+.nudge .shot{display:flex;gap:3%;height:min(100vh,820px);align-items:flex-start;padding-right:var(--pad)}
+.nudge .tel{width:31.5%}.nudge .tel:nth-child(1){margin-top:44%}.nudge .tel:nth-child(2){margin-top:22%}.nudge .tel:nth-child(3){margin-top:0}
+.vyron{--g:#0a0a0a;--t:#fff}.vyron .wide+.wide{width:72%;margin:-16% 0 0 -2%;position:relative}.vyron .wide{outline:1px solid #ffffff2b}
+.paul{--g:#ffb9cc;--t:#0a0a0a}
+.visit{position:relative;padding-right:var(--pad);display:grid}
+.visit li{display:grid;grid-template-columns:clamp(44px,6vw,92px) 1fr;gap:20px;padding:clamp(14px,2vw,24px) 0;position:relative;align-items:center}
+.visit li::before{content:"";width:100%;aspect-ratio:1;border-radius:50%;background:var(--t);z-index:1}
+.visit li+li::after{content:"";position:absolute;left:calc(clamp(44px,6vw,92px)/2);bottom:50%;height:100%;width:0;border-left:3px dotted var(--t)}
+.visit li:nth-child(1)::before{transform:scale(.4)}.visit li:nth-child(2)::before{transform:scale(.6)}.visit li:nth-child(3)::before{transform:scale(.8)}
+.visit b{display:block;font-size:clamp(23px,2.7vw,40px);font-weight:460;letter-spacing:-.06em;line-height:1.1}
+.visit span{font-size:17px}
+@media(max-width:1000px){
+ .panel{grid-template-columns:minmax(0,1fr);padding-right:var(--pad);gap:40px}
+ .nudge{padding-right:0}.nudge>div:first-child{padding:clamp(44px,6vw,84px) var(--pad) 0 0}
+ .nudge .shot{height:clamp(340px,92vw,760px);padding-right:0;margin-left:calc(var(--pad)*-1);padding-inline:4%}
+ .nudge .tel:nth-child(1){margin-top:12%}.nudge .tel:nth-child(2){margin-top:0}.nudge .tel:nth-child(3){margin-top:20%}
+ .compass{padding-bottom:76px}.visit{padding-right:0}
+}
+@media(max-width:600px){.shot .tel{border-width:4px;border-radius:18px}.panel h3{font-size:clamp(46px,16vw,80px)}.panel .shot>.wide:only-child{width:calc(100% + var(--pad));max-width:none}}
+.paul h3{font-size:clamp(44px,5.2vw,82px)}
+</style>
+<section id="work" aria-label="Work">
+  <article class="panel broke" id="brokewhy">
+    <div>
+      <h3>brokewhy</h3>
+      <p class="say">Your code worked yesterday and today it doesn’t. brokewhy reads the error, goes back through the git history, and names the commit that most likely broke it.</p>
+      <div class="chart"><p>Found on the first guess, out of 82 bugs planted in 21 open source projects</p>
+        <div>brokewhy<b style="width:64.6%">53</b></div><div>git blame<b style="width:17.1%">14</b></div></div>
+      <p class="with">Command line tool in Python. Reads errors from 8 languages and runs fully on your own computer.</p>
+      <a class="btn" href="https://github.com/cjustindevs/brokewhy">brokewhy on GitHub</a>
+    </div>
+    <div class="shot"><video class="wide" muted loop playsinline preload="none" poster="img/brokewhy.jpg" width="1120" height="630" src="img/brokewhy.mp4" aria-label="The brokewhy mascot rolls back through old commits and stops at the one that removed a check"></video></div>
+  </article>
+
+  <article class="panel leak" id="leakwhy">
+    <div>
+      <h3>leakwhy</h3>
+      <p class="say">Finds where personal data leaks out of a program, which commit started the leak, and why that line was added in the first place.</p>
+      <p class="more">When the history doesn’t say why, leakwhy says so. It never guesses a reason.</p>
+      <p class="with">Command line tool in Python with tree-sitter. Checks code in 8 languages.</p>
+      <a class="btn" href="https://github.com/cjustindevs/leakwhy">leakwhy on GitHub</a>
+    </div>
+    <div class="shot"><video class="wide" muted loop playsinline preload="none" poster="img/leakwhy.jpg" width="1120" height="630" src="img/leakwhy.mp4" aria-label="The leakwhy mascot goes back in time to the commit where a leak started"></video></div>
+  </article>
+
+  <article class="panel compass" id="compass">
+    <div>
+      <h3>COMPASS</h3>
+      <p class="say">A place for students to ask for help without giving their name. They talk to a trained student by chat or voice, and staff supervise every case.</p>
+      <p class="more">I’m the lead developer. It was made for Project Dial-A-Friend at Divine Word College of Calapan, with six roles, emergency alerts and referrals to professionals.</p>
+      <p class="with">Laravel, PostgreSQL, Alpine.js, Tailwind CSS, with live chat and WebRTC voice calls.</p>
+      <a class="btn" href="https://github.com/cjustindevs/compassv1">COMPASS on GitHub</a>
+    </div>
+    <div class="shot"><img class="wide" loading="lazy" src="img/compass-home.webp" width="1400" height="875" alt="COMPASS home page with an active session and a daily check-in"><img class="tel" loading="lazy" src="img/compass-chat.webp" width="560" height="1212" alt="A COMPASS chat with a peer helper on a phone"></div>
+  </article>
+
+  <article class="panel nudge" id="nudge">
+    <div>
+      <h3>Nudge</h3>
+      <p class="say">An Android planner that puts a student’s tasks, classes, focus sessions and study buddy in one app.</p>
+      <p class="more">Tasks, classes and streaks stay on the phone. Only the study buddy and the weather need the internet.</p>
+      <p class="with">Kotlin, Jetpack Compose, Room and the Groq API.</p>
+      <a class="btn" href="https://github.com/cjustindevs/nudge">Nudge on GitHub</a>
+    </div>
+    <div class="shot"><img class="tel" loading="lazy" src="img/nudge-calendar.webp" width="560" height="1213" alt="Nudge calendar with classes and deadlines"><img class="tel" loading="lazy" src="img/nudge-home.webp" width="560" height="1213" alt="Nudge home screen with today’s progress"><img class="tel" loading="lazy" src="img/nudge-focus.webp" width="560" height="1213" alt="Nudge focus timer"></div>
+  </article>
+
+  <article class="panel vyron" id="vyron">
+    <div>
+      <h3>VYRON</h3>
+      <p class="say">Tell it your goal, experience and equipment, and it makes a workout plan. Then you follow the plan on screen and log every set.</p>
+      <p class="more">An AI coach answers questions along the way. It is a personal project, still in development. The screens show sample data.</p>
+      <p class="with">Laravel, Alpine.js, Tailwind CSS and the Groq API.</p>
+      <a class="btn" href="https://github.com/cjustindevs/vyron">VYRON on GitHub</a>
+    </div>
+    <div class="shot"><img class="wide" loading="lazy" src="img/vyron-home.webp" width="1400" height="875" alt="VYRON dashboard with a recommended workout"><img class="wide" loading="lazy" src="img/vyron-progress.webp" width="1400" height="875" alt="VYRON progress charts"></div>
+  </article>
+
+  <article class="panel paul" id="stpaul">
+    <div>
+      <h3>St. Paul Pet Clinic</h3>
+      <p class="say">A clinic system that follows each visit from the appointment to the bill. I built it with a partner.</p>
+      <p class="more">Administrators, staff and pet owners each get their own dashboard, and overlapping bookings are blocked.</p>
+      <p class="with">C#, ASP.NET Core and MySQL.</p>
+      <a class="btn" href="https://github.com/cjustindevs/St.-Paul-Pet-Ciinic-Management-System">St. Paul on GitHub</a>
+    </div>
+    <ul class="visit"><li><div><b>Appointment</b><span>Booked in an open time slot</span></div></li><li><div><b>Medical record</b><span>Visits, vaccines and prescriptions</span></div></li><li><div><b>Billing</b><span>Services and medicines in one bill</span></div></li><li><div><b>PDF receipt</b><span>Ready after every payment</span></div></li></ul>
+  </article>
+</section>
+
+<style>
+.band{position:relative;background:#fff;padding:clamp(64px,9vw,132px) var(--pad)}
+.rows{border-top:2px solid var(--ink);margin-top:clamp(28px,4vw,52px)}
+.rows>*{display:grid;border-bottom:1px solid var(--line);padding:18px 0;gap:4px 28px;text-decoration:none;align-items:baseline}
+.rows b{font-weight:600;font-size:clamp(20px,2vw,27px);letter-spacing:-.02em;line-height:1.2}
+.rows span{color:var(--soft)}
+.small .rows a{grid-template-columns:minmax(0,4fr) minmax(0,6fr) minmax(0,3fr);transition:padding .3s,background .3s,color .3s}
+.small .rows a:hover{background:var(--ink);color:#fff;padding-inline:18px}.small .rows a:hover span{color:#fff}
+.small{padding-bottom:0}
+.about{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px clamp(28px,4vw,64px)}
+.about{grid-template-columns:minmax(0,1fr)!important}.about div{display:grid;gap:.9em;font-size:clamp(25px,3.1vw,46px);line-height:1.24;letter-spacing:-.03em;font-weight:480;max-width:24em}
+@media(max-width:760px){.about,.small .rows a{grid-template-columns:minmax(0,1fr)}}
+</style>
+<style>
+.try{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:32px clamp(28px,4vw,64px);padding-bottom:0}
+.try p{margin-top:22px;font-size:clamp(18px,1.5vw,21px);line-height:1.45;max-width:24em;text-wrap:pretty}
+.try .cmds{display:grid;gap:10px;margin-top:28px;justify-items:start}
+.try .cmds button{font-family:"Geist Mono",ui-monospace,Menlo,monospace;min-height:48px;padding:0 18px;border:1px solid var(--ink);text-align:left;font-size:16px;letter-spacing:-.03em;transition:background .2s,color .2s}
+.try .cmds button:hover,.try .cmds [aria-pressed=true]{background:var(--ink);color:#fff}
+.term{background:#0a0a0a;color:#e9e9e9;height:clamp(460px,64vh,600px);display:flex;flex-direction:column;font:400 15px/1.6 "Geist Mono",ui-monospace,Menlo,monospace;letter-spacing:-.02em;cursor:text}
+.term .out{flex:1;overflow:auto;padding:22px clamp(16px,2vw,28px) 8px;overscroll-behavior:contain}
+.term .out div{white-space:pre-wrap;overflow-wrap:anywhere;min-height:1.6em}
+.term .kv{display:grid;grid-template-columns:5.4em minmax(0,1fr)}
+.term .kv i{font-style:normal;color:#9a9a9a}
+.term .red{color:#ff7a59;font-weight:600}.term .blue{color:#86a8ff;font-weight:600}.term .dim{color:#9a9a9a}.term .you{color:#fff;font-weight:600}.term .del{background:#4a1712;color:#ffb4a2}
+.term form{display:flex;align-items:center;gap:10px;border-top:1px solid #333;padding:0 clamp(16px,2vw,28px)}
+.term input{flex:1;height:54px;background:none;border:0;color:#fff;font:inherit;font-size:16px;outline:0}
+.term input::placeholder{color:#8d8d8d}.term form:focus-within{box-shadow:inset 0 2px #86a8ff}
+@media(max-width:1000px){.try{grid-template-columns:minmax(0,1fr)}.term{margin-inline:calc(var(--pad)*-1);font-size:14px;height:520px}}
+@media(max-width:600px){.term{font-size:13px;letter-spacing:-.045em}.try .cmds{display:flex;flex-wrap:wrap}}
+</style>
+<section class="band try" id="try" aria-labelledby="h-try">
+  <div>
+    <h2 id="h-try">Find the commit yourself</h2>
+    <p>A small tutoring app keeps crashing. Ask git blame first, then ask brokewhy, and see who gets it right.</p>
+    <div class="cmds" id="cmds"></div>
+    <p class="note" style="font-size:16px;color:var(--soft)">The output is real, recorded from brokewhy 0.3.2 on its sample project and shortened. The gray notes are mine.</p>
+  </div>
+  <div class="term" id="term">
+    <div class="out" id="out" role="log" aria-label="Terminal" tabindex="0"></div>
+    <form id="tform"><label for="tin" class="you">$</label><input id="tin" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Type a command, or help" aria-label="Command"></form>
+  </div>
+</section>
+
+<section class="band small" aria-labelledby="h-more">
+  <h2 id="h-more">Smaller builds</h2>
+  <div class="rows">
+    <a href="https://github.com/cjustindevs/playventory_system"><b>Playventory</b><span>Lends games and consoles, and tracks approvals, returns and penalties</span><span>Laravel, Alpine.js</span></a>
+    <a href="https://github.com/cjustindevs/playableclothing"><b>PLAYABLE Clothing</b><span>Streetwear store demo where you build an outfit piece by piece</span><span>HTML, CSS, JavaScript</span></a>
+    <a href="https://github.com/cjustindevs/arduino_aquaStrike"><b>AquaStrike</b><span>Prototype that sounds a buzzer and pumps water when it sees a flame</span><span>Arduino</span></a>
+  </div>
+</section>
+
+<section class="band about" id="about">
+  <h2>About</h2>
+  <div>
+    <p>I’m a software developer and BSIT student at Divine Word College of Calapan. I like building whole systems: the database, the logic behind it, and the screens that people use every day.</p>
+    <p>I work with C# and Java. I also build for the web with Laravel and JavaScript, and for Android with Kotlin.</p>
+    <p>Lately I’ve been making tools for other developers. Both of them answer the same question about a piece of code: not only what is wrong, but why it got there.</p>
+  </div>
+</section>
+
+<style>
+.tools{background:var(--ink);color:#fff}
+.tools h2{max-width:14em}
+.tools .rows{border-color:#fff}.tools .rows>*{border-color:#3a3a3a;grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
+.tools .rows b{font-size:clamp(22px,2.5vw,38px);font-weight:420;letter-spacing:-.065em;}
+.tools .rows span{display:flex;flex-wrap:wrap;gap:8px;color:#fff}
+.tools .rows i{font-style:normal;display:inline-flex;align-items:center;gap:9px;margin-right:14px}
+.tools .rows i::before{content:"";width:13px;height:13px;border-radius:50%;background:var(--c)}
+.cert .rows>*{grid-template-columns:minmax(0,7fr) minmax(0,5fr) 6em}.cert .rows span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.cert>p{margin-top:24px;color:var(--soft)}
+@media(max-width:760px){.tools .rows>*{grid-template-columns:minmax(0,1fr);gap:10px}.cert .rows>*{grid-template-columns:minmax(0,1fr) auto}.cert .rows b{grid-column:1/-1}}
+</style>
+<section class="band tools" id="tools">
+  <h2>What I use, and where I used it</h2>
+  <div class="rows" id="toolrows"></div>
+</section>
+
+<section class="band cert" id="certificates">
+  <h2>Certificates</h2>
+  <ul class="rows">
+    <li><b>Certified Data Science Professional</b><span>Certificate of completion, East West International Educational Specialists</span><span>Dec 2026</span></li>
+    <li><b>Ignite Bootcamp</b><span>Wadhwani Foundation, 18 hours</span><span>Dec 2026</span></li>
+    <li><b>Introduction to Tableau</b><span>Simplilearn SkillUp</span><span>Nov 2026</span></li>
+    <li><b>Data Analytics Essentials</b><span>Cisco Networking Academy</span><span>Sep 2025</span></li>
+    <li><b>Introduction to Data Science</b><span>Cisco Networking Academy</span><span>Sep 2025</span></li>
+    <li><b>Networking Basics</b><span>Cisco Networking Academy</span><span>Apr 2025</span></li>
+  </ul>
+  <p>Also completed: Introduction to SQL, Data Analyst 101, and JavaScript courses from Cisco and Simplilearn.</p>
+</section>
+
+<style>
+.end{position:relative;background:#080808;color:#fff;min-height:min(100vh,900px);overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end}
+.end canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y}
+.end .in{position:relative;padding:clamp(90px,12vw,170px) var(--pad) 34px;background:linear-gradient(#08080800,#080808d9 45%,#080808)}
+.end h2{font-size:clamp(46px,7.6vw,124px);letter-spacing:-.07em;font-weight:420;line-height:1}
+.end .go{display:flex;flex-wrap:wrap;gap:14px 26px;align-items:center;margin-top:32px}
+.end .mail{font-size:clamp(20px,2.4vw,34px);letter-spacing:-.02em;font-weight:520}
+.end .btn{background:#fff;color:#080808;border-color:#fff}.end .btn:hover{background:none;color:#fff}
+.end .foot{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:clamp(44px,6vw,84px);font-size:16px;color:#c9c9c9}
+.end .foot :first-child{margin-right:auto}
+@media(max-width:760px){.end{min-height:760px}}
+</style>
+<section class="end" id="contact" aria-labelledby="h-end">
+  <canvas id="last" aria-hidden="true"></canvas>
+  <div class="in">
+    <h2 id="h-end">Let’s build something.</h2>
+    <div class="go"><a class="mail" href="mailto:justincarltz14@gmail.com">justincarltz14@gmail.com</a><button class="btn" data-copy>Copy email</button></div>
+    <div class="foot"><span>Carl Justin Lumanglas, 2027</span><a href="https://github.com/cjustindevs">github.com/cjustindevs</a><a href="#top">Back to top</a></div>
+  </div>
+</section>
+</main>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const LAST="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAJYAAABlCAAAAACKbEWJAAAPgElEQVR42pWby4/k11XHv+feW7/qV/X0w+NJ+4EDmSAHhEkEkSASiojiVQTJJhJCKEhsWCLxL7BFYoUUxAYWFiwisUAWEhKRECYGGwJyPGOPPZkw4xnPu6e7qh/1uuewuK9zf/Wr8dT9Vf2qeqa66tTnnsf3nvtrQmtsGzLGhFN+yP+WbkSG8gARCKD0FgKIQMpgERYWLrd4Uk+EmWWU3sLVRg0qo6qn8T+iYS27glHUsgrCIiJMwsQQEAMCMBmA1ZciIhIiEiwxC1CvJCLKuMhoYAu8MisqZiGAirBYmMmEO6sPkPjIAG0Pu8zaqkF1jGBWsKkDFwASCCTPImVYxAAxADYVBw9l4WDUYRYRNKgWsDSTlV0mskXlW8EwybSSR0U/qt/ec54nRrTLVY61OOwyZNmqLpcvHk8iTAkWivNAWr4VPItokRbVHkbZr5fbZapYLIEIFYUFFgsz++RL8Vk1P4xtPqnN2l6gZNtPi10trw8+T0ICAXQYkpAQEzEAYiEyGZYRZZB2JG3W1pJgNESUI7FzHpG8HhQcK0+iTljBqcKjJ2JPRJ6UayZeg5Eya9BCFe/qoSJGpjWLKUeInkMSxUp5lZGaFTSvzrwFCvFY4QqwamKL0whCpiWIrAoqFh9IMXtiTxRuiGYh27Y9zGYNapeyxtiFx8LLhkSReaFk1GSWiBgWkoAqZAIDQAyEjLRhpYCLIVnTCnOM/Dk6eRGlXGuNyl6mnehzMm07FhNHTuHmyZePApXsgO2hy7By2EVCNnFSTzQysskqEydCJdMMSzuWBFY1qgyadOpzyqECLgKoHIqWoXZpSn6fnStn05S0ilAItIiZOKFKR46XbNi20ykrsFBH62khZqy2yqD4vGTXYmEiQc5KkVSOQZQIVrWeOiOxCIHKv4wipnNFnSNSKKoMz4aZmQ17Np4psiIfwhDkK/FRJ4gCq8bTumk/M8ZWNTuXnwxLWIhzPgqowqFzVfo68bdJmyWywCzHhqKVao7mpWMRxN4aJhWHgZRGRUzEMWf54syt4aqcVRzKGlvuNbLiYHoaQfBHj/j5nblfJ3CMw+RWRe0YyelaRx8tmlUrjhKQMY1pEZa0aeGVqjYgtx9/enbzwPBge7sBF1iFlScKqs8TeYA8tNou+gNOV8OWTyVWtmZXeEX3MkSG5M6dvxlSvz+YvvDazvGLm4ZN8axIqi6ARB2YWjVRtLnl5TmfERAtCFYsuNf0zg8ORwAweHjFX7z8ay89T8zsIyzjjSeiEAM+vLHHErMEcNjSH2Fqn8rDVI8lLrPGOXz/+/fDm44AzEYNLlpkqZPjD215tWBRoGIx7ScAKczaazIteWw825Qq4pc4/I8PJuXdJ6OH79LGnjWmXop0mKOyqJLerhalxsaPqmFZ6wIm1wYW5/Fnf/Hj6sN2Zsc/eml3l5IirIRoZaC0pi8oEIsmOkwseovCqkyxKtQlXVhrrZV3blVmjSd49N5scuAM0RJeihy1zgIzUPNl4yy1Sblwdtap0eu5XhrjH/7bop/MP8EZxa+pbOrgJPksKUFIlN5BJaWELyKt36IUmGkpRCV72Z1BXg+XMXr7FF8eGF9xUklBT1/4uCS4AVfDKnOksLnWPZ6jkxlrzb9/f9gVV2P0Naj2Irc2ThIggYiLT/KaM1ba9NJCN6d/vdimMPPPH9zvMuv0B/h6L85hS+fFdxSxRXCkNQAk0qrqSYRgjE5YLt7SY5XSDv/sf7us2tt98fM9n4xazJltiSDZKrH9lLSo1R0yJp9yY0tVdKMy7uD8ylmHWec788HLa2VhoOWCVJ7eislCKyXQ4lsliUUDXILk4pGhffBGTqWDUfmMX3ruYOOCz4Kq6k9EVMVrJLIKL0i0Wv2Gsp4uqoFU5i/LDmutvTS7Eq3Z3l0/AYDd9d4UF7940N8ZgCpRrLKAFBdrp1SXC4/pyKFFLqgpc9ZFXsnbbv5DpLW1f0IAcOCE1/pfurj94gs+pymBOrSL5/5O8S67pqhQa2GYF6iFVis+rLHWmP3hlWMAwLRv5nsjYG19fWNrd46Lo4MNLXZ1PZairtAiJ0gqhbqKc1nmqDpTElgg5lzz4M1Yegab94y9iAvbzWbjL732JXx9v5q44jycfUr3fvOwa60CqpY53agqgRGI7T76nzCLU7d7b3/NorGmT/aL5tXdTVpMCymdL7hYweWKEbmgVDWyWvBk2RpCNRBz8ud/mZJ8f+MFO3brPddbf3Xv2+sN5oUItzwptU7CMrf0NIVFjNT987QYLr8UjvoFMcY5tHDH2Mx53e/MGks8n4+n9s3dNa2KrBLcdmkDlOr+hqmakVQLQav0hVVC1hhjnfmrv76Zehr9vqV5z7l+s3bxzm+A09fk3N4Nvcr8lWOrqc0m+xbU2VArCssugZro1Km3L/3k46RKDTlPZIyxYHn/0udygdXeDZ0pcnFUEwFxaqGlkumS2Cwaw+aOIT76059Eqy4aizNjnHFNfxN3X39ZdNs7oUr9JYVN82IRTrSgcZUgUEFZJzQVqXbj6oexIjabFiBjrDOud2lr/2APeTtD5UydWVXmKjJC0VK1hwotMnqnZ3FDyFqDt970L94BAGz2wOKsa3puc2f+i3/kZp49M/vQx1XIqm2oTDGFm6IFtVxSvoV2UlvcFHp5/v4rxyFvbURV2XM9Obr3ld0Y0dDAUCu8UrM7aNWRWDdyS/O2SJ30MkOGTmdb14ZbPT/EZkMAYJv+2rr8pnnFM3vPzD6MhK01JHkcp6hltn3KfT8sOpBCg+KBUP8lwn54vGHW+xc2TAOyzgLONVt739mqQr+QkuJbtSAuoeioc+jqbRb8PbeOpuc3eqMPr93tS09AGwZkrQE1/aa39esHc58xsWfvPYdb+JGXDGEWdsIgJiZhIsl7V0ypbV5anKWbHpmdPv5vXLvut9a864XGgjXGuh4xix+vzyFqS6TeekuNEyLD6aTHElpds6lmkQjj2zfuX719Nj0ELg+8AGSsddTfenXrk1NpnvutX/ZzP/d+Ps/QEq985FGehjawuLAJSRw+L1ntUxOKPBSw0Eknwsm9+6fvfnpyMgKA6xf21g15JgNjX/72F0Y3fizUhMpcWj+l65972Gjv3WUCrurcYhmzqsWL0TV558GT8+ksSuVjv78lRNba/je++/N8YfDc6fN7fu4zrbmfK2DhiCmtjs8YiGL7VNrKVaMnLaMoq8v4Mkyv3Xzr1uh8/CQvLKbHD40hMiDZO7DS23t+vXyQOipFwlqS1PEKh4VcWRlWLaeCeUfXf3h3NKrWOAAeYGd7fb239l9feIXZ51zl5z7ASofys4DKd8VkiMQMgvTmXuxuEurm9OTW0WwU2mvVODoCcGfnyle/u8Ps65RVNWXL7lO1ZafdyFU8sk3VFl7don5w9Udnj7FsuCf7OFqj6D6+MJtHX0sPPvw/+4xLY7MNoHd40OpEUX0n0PT86nlvusysw937967cH9GGZE8Wn/xJuxTLEteKy1djqjVEJbLs4ub50bv/fGey1Crs3V3D4cPD48FagpIQxR/Ls8RK1YL0VcROG70p1pYMdZuOAIzv3z3C8tEfn81nxw9+9tOjS71WgZFck+uFQ71+jY2kreg9xemXNF2D5Hhw9+0nT7Fq+wgYws/nN37hcT/7VwVlrs7ZsXLljF/FThtU3tVlmPL4Oa6dT5abNQGAybmbjK/fd5/zJXVpaF1OJbqNFLcL8uUCpDZUFlpPIoLh9f98eILPHMcXxu7xZJbikStcXSPmrzzrFtOGFC966p4HZmf/9zRYhdqYTm8d7EehrC7Xks5RoRKIuJwraakx5dePhv8yHOKZBvmtZuaZi2hoO1n5KREtwsICkwZVMFatV6nbzTvvTc+fzaxx7wk2LrDPtKRjNcGLzMLZVTt1WOi4ZlqAiG/eGB7iGYc0TmacZEISDQUSV6k+KQrOtNDLNY9q4xbade7qyfhZzZrQw8mltRD2+YIIKUsKncMWXM2hOyPoZnBuuWy88fgIzzxMb8fNOCXvjIv9wr2tWT1bACF15RxB7UZmfrj1ZHz67GaN5dFlZ1rLB305ZVqrpvrINa0lpEopiOPu7Uf3scLoMWhW5LrWpYpRxSrBtSi4uh1f8okOfmrGK5h15j6+vFbWEFqnJk8LD4vDYXHKoNsXpY76V/729GgVWgPefTJI10cVB9Nivj6yIwZaGVcWC4S6CSUQ0Iezs9NVzJq60e6+afuWCHceVdvNde/pib5IM47z+aMJVhqjC79iZ8zCXrgKyTajGhXzyMYv1kNrty9vZ+dugX3t6uxsNbvk+t5gcSUvUp9UazcSmLp29SvXJFcXS5PwyT+er0gL7vLurL5Yqqgqr06qC8bMPIJNfjBpPiNRSPO193lFWuPjr820foj1URZvSrJCptksoK8alK1N7yAOh2+fPFiRFp67sBlT07yjCFacCqwTKLMmvUUxKrr6NL/9Ho1XNOv4pV6v7kWmalgtrKvUNeq8wFPtg4owiTBIhIHR30+OVqW1+9XDudRmcd1M9e2WzTBcNVLSTCML8kE1NtG8/uF8uqJZ41vNoDQiKz2/TNVPW2Zh2m9fNEzqMikM3zt+vCqt7d+zYK0bfHvF0+4FjtA2K7uXdIrm5psfrWzW5JNvHKkSWKv5BWkPSX+NYevFp169qiZEqLwfPB6tatbgV4dOC4dqEdTRcE4fUJs17SlWeqsbAHrfvP5oVbOmw9953JIN3QugGGXTTrMwbVq7UupinfMbn56uahZ+7mhNVcBEjFu0YkQMc0TZ9tdrpKXf8zLDvf7x4cpmTV9lLOgsLjsDFa8S53bhffpVvzItsQk4u373fGWz9r91j0v9K515r/NVrE9quW4Xg6cpAr5sHgvgvnX1eGWzTo4bw1plVTq+pC2I6CaC7eDerzq8WUtPPn50tjqt793zWmd1SYaQPaoot13JphG0tt4FEPu7Hz1Z2azzT/u2iIbax6oMP8LT/+gBwGgQL1Yw4cYwDJJHK5dEYOf335rrP9lqrzHSY6sNZLvjp6cWPFnNX//yRyubNf6kMWnLpCXjtYJvN6fskrhuylXsuaN7fnvlLI8Lf3yT1cJHbfX4krRGCwrALss3k57a8wtH7w//dWWzJjedTU3TtIuxsOCZLu8+dlT/fIVEfDiTu6v71p/8k+g/cutYXnRNgX3KF+0h78OHLdHvvLO6b90WkxR8VqTV2qfTMczTUmH5e0dhFv7e360eift/0Et95fk8nuZqa3HY7a70GcJEbxDzV95c3a7Pm42FS1XKRsayGPp/ldAe6qNe+oUAAAAASUVORK5CYII=";
+const USED={brokewhy:['brokewhy','#3d74ff'],leakwhy:['leakwhy','#ff5b2b'],compass:['COMPASS','#12b067'],nudge:['Nudge','#ffd12e'],vyron:['VYRON','#fff'],paul:['St. Paul Pet Clinic','#ff8fb0'],play:['Playventory','#a98bff'],able:['PLAYABLE','#9a9a9a']};
+const TOOLS=[['C#, ASP.NET Core',['paul']],['Python, Git',['brokewhy','leakwhy']],['PHP, Laravel',['compass','vyron','play']],['Kotlin, Jetpack Compose',['nudge']],['JavaScript, Alpine.js',['compass','vyron','play','able']],['PostgreSQL, MySQL',['compass','vyron','paul']],['Tailwind CSS',['compass','vyron','play']]];
+$('#toolrows').innerHTML=TOOLS.map(([n,u])=>`<div><b>${n}</b><span>${u.map(k=>`<i style="--c:${USED[k][1]}">${USED[k][0]}</i>`).join('')}</span></div>`).join('');
+
+/* ---------- small things ---------- */
+const side=$('#side'),menu=$('#menu');
+const shut=()=>{side.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.textContent='Menu'};
+menu.addEventListener('click',()=>{const o=side.classList.toggle('open');menu.setAttribute('aria-expanded',o);menu.textContent=o?'Close':'Menu'});
+$$('#nav a').forEach(a=>a.addEventListener('click',shut));
+addEventListener('keydown',e=>{if(e.key==='Escape')shut()});
+const clock=()=>{$('#clock').textContent=new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Manila',hour:'numeric',minute:'2-digit'}).format(new Date())+', Philippines'};
+clock();setInterval(clock,15000);
+$$('[data-copy]').forEach(b=>b.addEventListener('click',async()=>{let t='Copied';try{await navigator.clipboard.writeText('justincarltz14@gmail.com')}catch{t='justincarltz14@gmail.com'}b.textContent=t;setTimeout(()=>b.textContent='Copy email',2600)}));
+const spy=()=>{let on='';for(const id of['work','about','tools','certificates','contact']){if($('#'+id).getBoundingClientRect().top<innerHeight*.45)on=id}$$('#nav a').forEach(a=>a.classList.toggle('on',a.hash==='#'+on))};
+addEventListener('scroll',spy,{passive:true});spy();
+const films=new IntersectionObserver(es=>es.forEach(e=>{if(calm)return;e.isIntersecting?e.target.play().catch(()=>{}):e.target.pause()}),{threshold:.25});
+$$('video').forEach(v=>{films.observe(v);if(calm)v.controls=true});
+
+/* sticky panels need their own scroll target */
+const panels=$$('.panel');
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');const k=a?panels.findIndex(p=>'#'+p.id===a.getAttribute('href')):-1;if(k<0)return;e.preventDefault();scrollTo({top:$('#work').offsetTop+panels.slice(0,k).reduce((h,p)=>h+p.offsetHeight,0)-(innerWidth<=1000?60:0),behavior:calm?'auto':'smooth'})});
+
+/* ---------- dots ---------- */
+const load=src=>new Promise(r=>{const i=new Image();i.onload=()=>{const c=document.createElement('canvas');c.width=i.width;c.height=i.height;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(i,0,0);r({w:i.width,h:i.height,d:x.getImageData(0,0,i.width,i.height).data})};i.src=src});
+const ease=t=>t<.5?4*t*t*t:1-(-2*t+2)**3/2;
+class Dots{
+ constructor(cv,box,place,bg){this.cv=cv;this.box=box;this.place=place;this.bg=bg;this.x=cv.getContext('2d');this.p={x:-9999,y:-9999,f:0,on:0};this.t0=-1e9;this.a=this.b=null;this.seen=true;this.run=0;
+  const move=e=>{const r=cv.getBoundingClientRect();this.p.x=e.clientX-r.left;this.p.y=e.clientY-r.top;this.p.on=1;this.go()};
+  box.addEventListener('pointermove',move);box.addEventListener('pointerdown',move);
+  for(const n of['pointerleave','pointerup','pointercancel'])box.addEventListener(n,e=>{if(n==='pointerleave'||e.pointerType!=='mouse'){this.p.on=0;this.go()}});
+  this.ro=new ResizeObserver(()=>this.fit());this.ro.observe(cv);
+  this.io=new IntersectionObserver(e=>{this.seen=e[0].isIntersecting;if(this.seen)this.go()});this.io.observe(cv)}
+ fit(){const r=this.cv.getBoundingClientRect(),k=Math.min(2,devicePixelRatio||1);if(!r.width)return;this.W=r.width;this.H=r.height;this.cv.width=r.width*k;this.cv.height=r.height*k;this.x.setTransform(k,0,0,k,0,0);this.grid();this.paint(performance.now());this.go()}
+ grid(){if(!this.b)return;const q=this.place(this.W,this.H,this.b),s=q.s,dy=s*.866;this.s=s;let c0=-Math.ceil(q.x/s)-1,c1=Math.ceil((this.W-q.x)/s)+1,r0=-Math.ceil(q.y/dy)-1,r1=Math.ceil((this.H-q.y)/dy)+1;
+  if(r0%2)r0--;this.g=[];const cx=q.x+this.b.w*s/2,cy=q.y+this.b.h*dy/2;
+  for(let r=r0;r<r1;r++)for(let c=c0;c<c1;c++){const X=q.x+(c+.5+((r&1)?.5:0))*s,Y=q.y+(r+.5)*dy,i=(c>=0&&r>=0&&c<this.b.w&&r<this.b.h)?(r*this.b.w+c)*4:-1,d=Math.hypot(X-cx,Y-cy);const e=this.bg(X,Y,this.W,this.H,d);if(i<0&&e<=0)continue;this.g.push([X,Y,i,d,e])}}
+ to(m,now){this.a=this.now||null;this.b=m;this.t0=now?-1e9:performance.now();this.now=m;this.grid();this.go()}
+ go(){if(!this.run&&this.seen){this.run=1;requestAnimationFrame(t=>this.tick(t))}}
+ tick(t){this.p.f+=((this.p.on?1:0)-this.p.f)*.12;this.paint(t);const live=t-this.t0<2600||Math.abs((this.p.on?1:0)-this.p.f)>.01||this.p.on&&this.p.lx!==this.p.x;this.p.lx=this.p.x;if(live&&this.seen)requestAnimationFrame(u=>this.tick(u));else this.run=0}
+ paint(t){const x=this.x;if(!this.g||!this.b)return;x.clearRect(0,0,this.W,this.H);const s=this.s,R=s*this.max,A=this.a?.d,B=this.b.d,P=this.p,T=(t-this.t0)/1000,by=new Map(),reach=s*13;
+  for(const [X,Y,i,d,e] of this.g){const k=Math.min(1,Math.max(0,(T-d/s*.019)/.5));let r,c;
+   if(k<.5){r=i>=0&&A?A[i+3]/255:0;c=i>=0&&A&&r?A:null;r=r+(e*.0-r)*ease(k*2)}else{r=i>=0?B[i+3]/255:0;c=i>=0&&r?B:null;r*=ease((k-.5)*2)}
+   if(r<e){r=e;c=null}
+   const pulse=k>0&&k<1?Math.sin(k*Math.PI)*.10:0;r=Math.max(r,pulse);
+   let px=X,py=Y;if(P.f>.01){const ax=X-P.x,ay=Y-P.y,q=Math.hypot(ax,ay);if(q<reach){const w=(1-q/reach)**2*P.f;if(c){px+=ax/(q||1)*w*s*3.2;py+=ay/(q||1)*w*s*3.2;r*=1-w*.45}else r=Math.max(r,w*.62)}}
+   if(r<.03)continue;const key=c?(c[i]<<16|c[i+1]<<8|c[i+2]):-1;let l=by.get(key);if(!l)by.set(key,l=[]);l.push(px,py,r*R)}
+  for(const [key,l] of by){x.fillStyle=key<0?this.ink:'#'+key.toString(16).padStart(6,'0');x.beginPath();for(let n=0;n<l.length;n+=3){const q=l[n+2];x.moveTo(l[n]+q,l[n+1]);x.arc(l[n],l[n+1],q,0,6.2832)}x.fill()}}
+}
+/* hero: a field of dots that moves like slow water */
+class Water{
+ constructor(cv,box){this.cv=cv;this.x=cv.getContext('2d');this.p={x:0,y:0,f:0,on:0};this.rings=[];this.seen=true;
+  const at=e=>{const r=cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
+  box.addEventListener('pointermove',e=>{[this.p.x,this.p.y]=at(e);this.p.on=1});
+  box.addEventListener('pointerdown',e=>{[this.p.x,this.p.y]=at(e);this.p.on=1;this.rings.push([...at(e),performance.now()]);if(calm)this.paint(0)});
+  for(const n of['pointerleave','pointercancel','pointerup'])box.addEventListener(n,e=>{if(n!=='pointerup'||e.pointerType!=='mouse')this.p.on=0});
+  this.ro=new ResizeObserver(()=>this.fit());this.ro.observe(cv);
+  this.io=new IntersectionObserver(e=>{const was=this.seen;this.seen=e[0].isIntersecting;if(this.seen&&!was)this.loop()});this.io.observe(cv);this.fit();this.loop()}
+ fit(){const r=this.cv.getBoundingClientRect(),k=Math.min(2,devicePixelRatio||1),W=r.width,H=r.height,m=innerWidth<=760;if(!W)return;this.W=W;this.H=H;this.cv.width=W*k;this.cv.height=H*k;this.x.setTransform(k,0,0,k,0,0);
+  const s=this.s=m?7:Math.max(8.5,W/136),dy=s*.866,cl=v=>Math.min(1,Math.max(0,v)),sm=v=>{v=cl(v);return v*v*(3-2*v)};this.g=[];
+  for(let j=0,y=dy/2;y<H+s;j++,y+=dy)for(let x=(j&1)*s/2;x<W+s;x+=s){const u=x/W,v=y/H;const e=(m?sm((u-.2)/.42):sm((u-.43)/.3))*(m?sm(v/.16):sm((v-.15)/.17))*sm((1-v)/(m?.24:.3));if(e>.02)this.g.push([x,y,e])}
+  this.paint(performance.now())}
+ loop(t=performance.now()){if(!this.seen)return;this.p.f+=((this.p.on?1:0)-this.p.f)*.08;this.paint(t);if(!calm)requestAnimationFrame(u=>this.loop(u))}
+ paint(t){const c=this.x,s=this.s,T=calm?4:t/1000,P=this.p,q=s*15;if(!this.g)return;c.clearRect(0,0,this.W,this.H);c.fillStyle='#0a0a0a';c.beginPath();this.rings=this.rings.filter(r=>t-r[2]<2200);const k=(innerWidth<=760?10:7)/this.H;
+  for(const [x,y,e] of this.g){const a=x*k,b=y*k;let w=.5+.5*Math.sin(a*.9+b*1.25-T*.55+1.5*Math.sin(b*.8-a*.35+T*.32)+.9*Math.sin(a*1.1+T*.21));w=.07+.56*w*w*w*e*1.0+.0;let r=w*Math.min(1,e*2.2),px=x,py=y;
+   if(P.f>.01){const dx=x-P.x,dy=y-P.y,d=Math.hypot(dx,dy);if(d<q){const f=(1-d/q)**2*P.f;px+=dx/(d||1)*f*s*2.6;py+=dy/(d||1)*f*s*2.6;r*=1-f*.5}}
+   for(const R of this.rings){const d=Math.hypot(x-R[0],y-R[1]),A=(t-R[2])/1000,z=(d-A*520)/46;if(z>-3&&z<3)r+=Math.exp(-z*z)*.34*(1-A/2.2)*Math.min(1,e*2)}
+   r=Math.min(.6,r)*s;if(r<.25)continue;c.moveTo(px+r,py);c.arc(px,py,r,0,6.2832)}
+  c.fill()}
+}
+new Water($('#wall'),$('#hero'));
+
+/* the recorded terminal */
+const L=String.raw,RUN={
+'cat error.log':[L`[2026-12-30 19:12:35] local.ERROR:`,['red',L`Call to a member function label() on null`],L`at app/Http/Controllers/SessionController.php:13`,['dim','The same error is in the log 14 times.']],
+'git blame':[['dim','line 13 of SessionController.php'],L`c039af0  2026-12-29  return strtoupper($session->helper->label());`,'',['red','c039af0  "Show names in capitals"'],['dim','It was the last to touch this line. It did not cause the crash.']],
+'brokewhy scan':[['red','1. FIX NOW  app/Http/Controllers/SessionController.php:13'],{error:'Error: Call to a member function label() on null',meaning:'The code calls label() on something that is null. The value before the arrow was empty.',seen:'14 times, first 2026-12-29 11:02, last 2026-12-30 19:12',origin:'*393801a  2026-12-28  "Refactor matching"',because:'it removed a check that was there before; it removed or renamed helper',next:'Check where the value comes from, or test it before using it.'},'',['red','2. FIX NOW  app/Http/Controllers/ProfileController.php:12'],{error:'SyntaxError: unexpected token ";", expecting "]"',origin:'*e7a2d1c  2026-12-31  "Start the profile page"',next:'Look at this line and the one before it.'},'',['red','3. FIX NOW  routes/web.php:9'],{error:'MissingMethod: Method ReportController::export() does not exist',origin:'*d5a9bc2  2026-12-30  "Use one word for downloads"',next:'Check if it was renamed or removed.'},'',['dim','3 to fix, 0 to check, 0 likely fixed.']],
+'git show 393801a':[['blue','393801a  Refactor matching'],'',L`  $session = Repo::session($id);`,['del',L`- if ($session->helper === null) {`],['del',L`-     return 'No helper yet';`],['del','- }'],L`  return $session->helper->label();`,'',['dim','There it is. The check was removed here, one day before the first crash.']],
+help:['cat error.log      see the crash','git blame          who touched the line last','brokewhy scan      what really broke it','git show 393801a   the change itself','clear              start over']};
+const out=$('#out'),ORDER=Object.keys(RUN).slice(0,4);let job=0;
+$('#cmds').innerHTML=ORDER.map(c=>`<button type="button" data-c="${c}" aria-pressed="false">${c}</button>`).join('');
+const put=(t,k)=>{const d=document.createElement('div');if(k)d.className=k;d.textContent=t;out.append(d);return d};
+const pause=ms=>new Promise(r=>setTimeout(r,calm?0:ms));
+const run=async(raw,type)=>{const me=++job,cmd=raw.trim().replace(/\s+/g,' ');if(!cmd)return;
+ if(cmd==='clear'){out.replaceChildren();return}
+ if(out.children.length)put('');const head=put('$ ','you');$$('#cmds button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===cmd));
+ if(type&&!calm)for(const ch of cmd){if(me!==job){head.textContent='$ '+cmd;return}head.textContent+=ch;out.scrollTop=1e6;await pause(28)}else head.textContent='$ '+cmd;
+ const k=cmd==='brokewhy'||cmd==='brokewhy .'?'brokewhy scan':cmd.startsWith('git blame')?'git blame':cmd==='git show'?'git show 393801a':cmd,res=Object.hasOwn(RUN,k)?RUN[k]:[['dim','This demo only knows a few commands. Type help to see them.']];
+ await pause(260);const top=head.offsetTop-out.offsetTop-14;
+ for(const l of res){if(me!==job)return;if(typeof l==='string')put(l);else if(Array.isArray(l))put(l[1],l[0]);else for(const [a,b] of Object.entries(l)){if(me!==job)return;const d=put('','kv'),i=document.createElement('i'),v=document.createElement('span');i.textContent=a;v.textContent=b.replace(/^\*/,'');if(b[0]==='*')v.className='blue';d.append(i,v);out.scrollTop=top;await pause(55)}
+  out.scrollTop=top;await pause(45)}};
+$('#cmds').addEventListener('click',e=>{const b=e.target.closest('button');if(b)run(b.dataset.c,true)});
+const hist=[];let hi=0;
+$('#tform').addEventListener('submit',e=>{e.preventDefault();const v=$('#tin').value;if(v.trim()){hist.push(v);hi=hist.length}$('#tin').value='';run(v)});
+$('#tin').addEventListener('keydown',e=>{if(e.key==='ArrowUp'||e.key==='ArrowDown'){e.preventDefault();hi=Math.min(hist.length,Math.max(0,hi+(e.key==='ArrowUp'?-1:1)));$('#tin').value=hist[hi]??''}});
+$('#term').addEventListener('click',e=>{if(!getSelection().toString()&&matchMedia('(hover:hover)').matches)$('#tin').focus({preventScroll:true})});
+run('cat error.log');
+
+/* about: the words fill in as you scroll */
+const words=[];$$('#about p').forEach(p=>{p.innerHTML=p.textContent.split(' ').map(w=>`<span>${w}</span>`).join(' ');words.push(...p.children)});
+const light=()=>{if(calm)return;const H=innerHeight;for(const w of words){const b=w.getBoundingClientRect(),v=(H*.82-b.top-b.left/innerWidth*46)/(H*.16);w.style.opacity=Math.min(1,Math.max(.28,v))}};
+addEventListener('scroll',light,{passive:true});addEventListener('resize',light);light();
+
+(async()=>{
+ const end=await load(LAST);for(let i=0;i<end.d.length;i+=4){end.d[i+3]=end.d[i];end.d[i]=end.d[i+1]=end.d[i+2]=255}
+ const last=new Dots($('#last'),$('#contact'),(W,H,m)=>{const s=Math.max(W/(m.w-2),H*.86/(m.h*.866));const sm=W<760;return{s:sm?H*.66/(m.h*.866):s,x:sm?W*.5-m.w*(H*.66/(m.h*.866))*.53:W-m.w*s+s,y:sm?0:-H*.05}},()=>0);
+ last.max=.56;last.ink='#fff';last.to(end,true);last.fit();
+})();
+}
+</script>
+</body>
+</html>

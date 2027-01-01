@@ -112,7 +112,7 @@ main{margin-left:var(--side)}
     <p>Software developer in Oriental Mindoro, Philippines. I build whole systems, from the database to the screens people use every day.</p>
     <div><a class="btn" href="#work">See my work</a><a class="btn line" href="#contact">Contact me</a></div>
   </div>
-  <nav class="pick" aria-label="Projects"><ul><li><a href="#brokewhy">brokewhy</a></li><li><a href="#leakwhy">leakwhy</a></li><li><a href="#compass">COMPASS</a></li><li><a href="#nudge">Nudge</a></li><li><a href="#vyron">VYRON</a></li><li><a href="#stpaul">St. Paul</a></li></ul></nav>
+  <nav class="pick" aria-label="Projects"><ul><li><a href="#brokewhy">brokewhy</a></li><li><a href="#leakwhy">leakwhy</a></li><li><a href="#compass">COMPASS</a></li><li><a href="#stpaul">St. Paul</a></li><li><a href="#nudge">Nudge</a></li><li><a href="#vyron">VYRON</a></li></ul></nav>
 </section>
 
 <style>
@@ -178,8 +178,8 @@ main{margin-left:var(--side)}
   </div>
   <div class="sets">
     <div><h3>The why series</h3><p>Command line tools that explain a problem, not only point at it.</p><ul><li><a href="#brokewhy" style="--c:#2b3bff">brokewhy</a></li><li><a href="#leakwhy" style="--c:#ff5b2b">leakwhy</a></li></ul></div>
-    <div><h3>For students</h3><p>Made for college life, from hard days to deadlines.</p><ul><li><a href="#compass" style="--c:#007a42">COMPASS</a></li><li><a href="#nudge" style="--c:#ffd12e">Nudge</a></li></ul></div>
-    <div><h3>For health</h3><p>One takes care of people, and one takes care of pets.</p><ul><li><a href="#vyron" style="--c:#0a0a0a">VYRON</a></li><li><a href="#stpaul" style="--c:#ffb9cc">St. Paul</a></li></ul></div>
+    <div><h3>The care systems</h3><p>Web systems for people who look after others.</p><ul><li><a href="#compass" style="--c:#007a42">COMPASS</a></li><li><a href="#stpaul" style="--c:#ffb9cc">St. Paul</a></li></ul></div>
+    <div><h3>The daily apps</h3><p>For what you do every day, from deadlines to workouts.</p><ul><li><a href="#nudge" style="--c:#ffd12e">Nudge</a></li><li><a href="#vyron" style="--c:#0a0a0a">VYRON</a></li></ul></div>
   </div>
 </section>
 <section id="panels" aria-label="Projects">
@@ -210,7 +210,7 @@ main{margin-left:var(--side)}
 
   <article class="panel compass" id="compass">
     <div>
-      <p class="cat">For students, 1 of 2</p>
+      <p class="cat">The care systems, 1 of 2</p>
       <h3>COMPASS</h3>
       <p class="say">A place for students to ask for help without giving their name. They talk to a trained student by chat or voice, and staff supervise every case.</p>
       <p class="more">I’m the lead developer. It was made for Project Dial-A-Friend at Divine Word College of Calapan, with six roles, emergency alerts and referrals to professionals.</p>
@@ -220,9 +220,21 @@ main{margin-left:var(--side)}
     <div class="shot"><img class="wide" loading="lazy" src="img/compass-home.webp" width="1400" height="875" alt="COMPASS home page with an active session and a daily check-in"><img class="tel" loading="lazy" src="img/compass-chat.webp" width="560" height="1212" alt="A COMPASS chat with a peer helper on a phone"></div>
   </article>
 
+  <article class="panel paul" id="stpaul">
+    <div>
+      <p class="cat">The care systems, 2 of 2</p>
+      <h3>St. Paul Pet Clinic</h3>
+      <p class="say">A clinic system that follows each visit from the appointment to the bill. I built it with a partner.</p>
+      <p class="more">Administrators, staff and pet owners each get their own dashboard, and overlapping bookings are blocked.</p>
+      <p class="with">C#, ASP.NET Core and MySQL.</p>
+      <a class="btn" href="https://github.com/cjustindevs/St.-Paul-Pet-Ciinic-Management-System">St. Paul on GitHub</a>
+    </div>
+    <ul class="visit"><li><div><b>Appointment</b><span>Booked in an open time slot</span></div></li><li><div><b>Medical record</b><span>Visits, vaccines and prescriptions</span></div></li><li><div><b>Billing</b><span>Services and medicines in one bill</span></div></li><li><div><b>PDF receipt</b><span>Ready after every payment</span></div></li></ul>
+  </article>
+
   <article class="panel nudge" id="nudge">
     <div>
-      <p class="cat">For students, 2 of 2</p>
+      <p class="cat">The daily apps, 1 of 2</p>
       <h3>Nudge</h3>
       <p class="say">An Android planner that puts a student’s tasks, classes, focus sessions and study buddy in one app.</p>
       <p class="more">Tasks, classes and streaks stay on the phone. Only the study buddy and the weather need the internet.</p>
@@ -234,7 +246,7 @@ main{margin-left:var(--side)}
 
   <article class="panel vyron" id="vyron">
     <div>
-      <p class="cat">For health, 1 of 2</p>
+      <p class="cat">The daily apps, 2 of 2</p>
       <h3>VYRON</h3>
       <p class="say">Tell it your goal, experience and equipment, and it makes a workout plan. Then you follow the plan on screen and log every set.</p>
       <p class="more">An AI coach answers questions along the way. It is a personal project, still in development. The screens show sample data.</p>
@@ -242,18 +254,6 @@ main{margin-left:var(--side)}
       <a class="btn" href="https://github.com/cjustindevs/vyron">VYRON on GitHub</a>
     </div>
     <div class="shot"><img class="wide" loading="lazy" src="img/vyron-home.webp" width="1400" height="875" alt="VYRON dashboard with a recommended workout"><img class="wide" loading="lazy" src="img/vyron-progress.webp" width="1400" height="875" alt="VYRON progress charts"></div>
-  </article>
-
-  <article class="panel paul" id="stpaul">
-    <div>
-      <p class="cat">For health, 2 of 2</p>
-      <h3>St. Paul Pet Clinic</h3>
-      <p class="say">A clinic system that follows each visit from the appointment to the bill. I built it with a partner.</p>
-      <p class="more">Administrators, staff and pet owners each get their own dashboard, and overlapping bookings are blocked.</p>
-      <p class="with">C#, ASP.NET Core and MySQL.</p>
-      <a class="btn" href="https://github.com/cjustindevs/St.-Paul-Pet-Ciinic-Management-System">St. Paul on GitHub</a>
-    </div>
-    <ul class="visit"><li><div><b>Appointment</b><span>Booked in an open time slot</span></div></li><li><div><b>Medical record</b><span>Visits, vaccines and prescriptions</span></div></li><li><div><b>Billing</b><span>Services and medicines in one bill</span></div></li><li><div><b>PDF receipt</b><span>Ready after every payment</span></div></li></ul>
   </article>
 </section>
 

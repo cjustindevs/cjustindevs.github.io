@@ -157,7 +157,26 @@ main{margin-left:var(--side)}
 @media(max-width:600px){.shot .tel{border-width:4px;border-radius:18px}.panel h3{font-size:clamp(46px,16vw,80px)}.panel .shot>video.wide{width:calc(100% + var(--pad));max-width:none}}
 .paul h3{font-size:clamp(44px,5.2vw,82px)}
 </style>
-<section id="work" aria-label="Work">
+<style>
+.lead{display:grid;gap:clamp(36px,5vw,72px);border-top:1px solid var(--line)}
+.lead h2{font-size:clamp(38px,6.1vw,92px);max-width:12.5em}
+.lead p{font-size:clamp(19px,1.75vw,25px);line-height:1.42;max-width:27em;margin-top:24px;text-wrap:pretty}
+.lead ul{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(12px,1.6vw,24px)}
+.lead li a{display:grid;gap:14px;text-decoration:none;font-weight:540}
+.lead li a::before{content:"";aspect-ratio:1;border-radius:50%;background:var(--c);transition:transform .5s cubic-bezier(.2,1.5,.4,1)}
+.lead li a:hover::before{transform:scale(.86)}
+@media(max-width:760px){.lead ul{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:26px}}
+</style>
+<section class="band lead" id="work" aria-labelledby="h-work">
+  <div>
+    <h2 id="h-work">These are the projects that stand out to me.</h2>
+    <p>I’ve built more than these, but these six are the ones I’m proudest to show. Some I made alone, and some with a team.</p>
+  </div>
+  <ul>
+    <li><a href="#brokewhy" style="--c:#2b3bff">brokewhy</a></li><li><a href="#leakwhy" style="--c:#ff5b2b">leakwhy</a></li><li><a href="#compass" style="--c:#007a42">COMPASS</a></li><li><a href="#nudge" style="--c:#ffd12e">Nudge</a></li><li><a href="#vyron" style="--c:#0a0a0a">VYRON</a></li><li><a href="#stpaul" style="--c:#ffb9cc">St. Paul</a></li>
+  </ul>
+</section>
+<section id="panels" aria-label="Projects">
   <article class="panel broke" id="brokewhy">
     <div>
       <h3>brokewhy</h3>
@@ -365,7 +384,7 @@ $$('video').forEach(v=>{films.observe(v);if(calm)v.controls=true});
 
 /* sticky panels need their own scroll target */
 const panels=$$('.panel');
-document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');const k=a?panels.findIndex(p=>'#'+p.id===a.getAttribute('href')):-1;if(k<0)return;e.preventDefault();scrollTo({top:$('#work').offsetTop+panels.slice(0,k).reduce((h,p)=>h+p.offsetHeight,0)-(innerWidth<=1000?60:0),behavior:calm?'auto':'smooth'})});
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');const k=a?panels.findIndex(p=>'#'+p.id===a.getAttribute('href')):-1;if(k<0)return;e.preventDefault();scrollTo({top:$('#panels').offsetTop+panels.slice(0,k).reduce((h,p)=>h+p.offsetHeight,0)-(innerWidth<=1000?60:0),behavior:calm?'auto':'smooth'})});
 
 /* ---------- dots ---------- */
 const load=src=>new Promise(r=>{const i=new Image();i.onload=()=>{const c=document.createElement('canvas');c.width=i.width;c.height=i.height;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(i,0,0);r({w:i.width,h:i.height,d:x.getImageData(0,0,i.width,i.height).data})};i.src=src});

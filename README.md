@@ -2,7 +2,7 @@
 
 My portfolio website: https://cjustindevs.github.io
 
-<p align="center"><img src="img/share.jpg" alt="Home page of the portfolio, with a standing silhouette beside a field of moving dots" width="820"></p>
+<p align="center"><img src="img/share.jpg" alt="Home page of the portfolio, with a standing silhouette and the name printed across it" width="820"></p>
 
 ## About
 
@@ -10,6 +10,7 @@ One page that shows who I am and what I have built: brokewhy, leakwhy, COMPASS, 
 
 ## What is in it
 
+- A name that turns from black to white where it crosses the photo
 - A field of dots that moves like slow water and reacts to the pointer
 - A full panel for each project, with a clip or screenshots
 - A terminal where visitors can replay a real brokewhy scan

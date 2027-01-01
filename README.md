@@ -13,7 +13,7 @@ One page that shows who I am and what I have built: brokewhy, leakwhy, COMPASS, 
 - A name that turns from black to white where it crosses the photo
 - A field of dots that moves like slow water and reacts to the pointer
 - A full panel for each project, with a clip or screenshots
-- A terminal where visitors can replay a real brokewhy scan
+- A terminal where visitors can replay real brokewhy and leakwhy scans
 - Layouts for phones, tablets and computers, and support for reduced motion
 
 ## Run it

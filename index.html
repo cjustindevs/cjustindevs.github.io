@@ -136,8 +136,9 @@ main{margin-left:var(--side)}
 .compass{--g:#007a42;--t:#fff}@media(min-width:1001px){.compass h3{font-size:min(6.4vw,104px)}}.compass .wide{width:94%;margin-left:6%}.compass .tel{position:absolute;left:0;bottom:-9%;width:25%;border-radius:22px;border-width:5px}
 .broke{--g:#2b3bff;--t:#fff}.leak{--g:#ff5b2b;--t:#0a0a0a}
 .nudge{--g:#ffd12e;--t:#0a0a0a;padding-block:0}.nudge>div:first-child{padding-block:clamp(44px,6vw,84px)}
-.nudge .shot{display:flex;gap:3%;height:min(100vh,820px);align-items:flex-start;padding-right:var(--pad)}
-.nudge .tel{width:31.5%}.nudge .tel:nth-child(1){margin-top:44%}.nudge .tel:nth-child(2){margin-top:22%}.nudge .tel:nth-child(3){margin-top:0}
+.nudge .shot{align-self:start;padding-top:clamp(44px,8vh,84px)}
+.nudge .row{display:flex;gap:4%;padding-right:var(--pad);margin-top:clamp(28px,4.5vh,48px);height:clamp(260px,40vh,420px)}
+.nudge .tel{width:30.5%;align-self:flex-start}.nudge .tel:nth-child(2){margin-top:5%}.nudge .tel:nth-child(3){margin-top:10%}
 .vyron{--g:#0a0a0a;--t:#fff}.vyron .wide+.wide{width:72%;margin:-16% 0 0 -2%;position:relative}.vyron .wide{outline:1px solid #ffffff2b}
 .paul{--g:#ffb9cc;--t:#0a0a0a}
 .visit{position:relative;padding-right:var(--pad);display:grid}
@@ -150,11 +151,10 @@ main{margin-left:var(--side)}
 @media(max-width:1000px){
  .panel{grid-template-columns:minmax(0,1fr);padding-right:var(--pad);gap:40px}
  .nudge{padding-right:0}.nudge>div:first-child{padding:clamp(44px,6vw,84px) var(--pad) 0 0}
- .nudge .shot{height:clamp(340px,92vw,760px);padding-right:0;margin-left:calc(var(--pad)*-1);padding-inline:4%}
- .nudge .tel:nth-child(1){margin-top:12%}.nudge .tel:nth-child(2){margin-top:0}.nudge .tel:nth-child(3){margin-top:20%}
+ .nudge .shot{padding-top:0}.nudge .row{padding-right:var(--pad);margin-top:34px;height:clamp(230px,62vw,520px)}
  .compass{padding-bottom:76px}.visit{padding-right:0}
 }
-@media(max-width:600px){.shot .tel{border-width:4px;border-radius:18px}.panel h3{font-size:clamp(46px,16vw,80px)}.panel .shot>.wide:only-child{width:calc(100% + var(--pad));max-width:none}}
+@media(max-width:600px){.shot .tel{border-width:4px;border-radius:18px}.panel h3{font-size:clamp(46px,16vw,80px)}.panel .shot>video.wide{width:calc(100% + var(--pad));max-width:none}}
 .paul h3{font-size:clamp(44px,5.2vw,82px)}
 </style>
 <section id="work" aria-label="Work">
@@ -200,7 +200,7 @@ main{margin-left:var(--side)}
       <p class="with">Kotlin, Jetpack Compose, Room and the Groq API.</p>
       <a class="btn" href="https://github.com/cjustindevs/nudge">Nudge on GitHub</a>
     </div>
-    <div class="shot"><img class="tel" loading="lazy" src="img/nudge-calendar.webp" width="560" height="1213" alt="Nudge calendar with classes and deadlines"><img class="tel" loading="lazy" src="img/nudge-home.webp" width="560" height="1213" alt="Nudge home screen with today’s progress"><img class="tel" loading="lazy" src="img/nudge-focus.webp" width="560" height="1213" alt="Nudge focus timer"></div>
+    <div class="shot"><video class="wide" muted loop playsinline preload="none" poster="img/nudge.jpg" width="1120" height="630" src="img/nudge.mp4" aria-label="Nudge shows the whole day on one screen, adds a task, rings an alarm, and marks a task as done"></video><div class="row"><img class="tel" loading="lazy" src="img/nudge-home.webp" width="560" height="1213" alt="Nudge home screen with today’s progress"><img class="tel" loading="lazy" src="img/nudge-calendar.webp" width="560" height="1213" alt="Nudge calendar with classes and deadlines"><img class="tel" loading="lazy" src="img/nudge-focus.webp" width="560" height="1213" alt="Nudge focus timer"></div></div>
   </article>
 
   <article class="panel vyron" id="vyron">

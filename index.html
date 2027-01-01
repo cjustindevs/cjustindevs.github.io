@@ -161,24 +161,31 @@ main{margin-left:var(--side)}
 .lead{display:grid;gap:clamp(36px,5vw,72px);border-top:1px solid var(--line)}
 .lead h2{font-size:clamp(38px,6.1vw,92px);max-width:12.5em}
 .lead p{font-size:clamp(19px,1.75vw,25px);line-height:1.42;max-width:27em;margin-top:24px;text-wrap:pretty}
-.lead ul{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(12px,1.6vw,24px)}
-.lead li a{display:grid;gap:14px;text-decoration:none;font-weight:540}
-.lead li a::before{content:"";aspect-ratio:1;border-radius:50%;background:var(--c);transition:transform .5s cubic-bezier(.2,1.5,.4,1)}
-.lead li a:hover::before{transform:scale(.86)}
-@media(max-width:760px){.lead ul{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:26px}}
+.sets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,3.4vw,56px)}
+.sets h3{font-size:clamp(23px,2.15vw,32px);line-height:1.15;border-top:2px solid var(--ink);padding-top:16px}
+.lead .sets p{font-size:17px;line-height:1.45;margin-top:10px;color:var(--soft);min-height:2.9em}
+.sets ul{display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,1.4vw,22px);margin-top:24px}
+.sets li a{display:grid;gap:14px;text-decoration:none;font-weight:540}
+.sets li a::before{content:"";aspect-ratio:1;border-radius:50%;background:var(--c);transition:transform .5s cubic-bezier(.2,1.5,.4,1)}
+.sets li a:hover::before{transform:scale(.86)}
+.panel .cat{font-size:17px;margin-bottom:14px}
+@media(max-width:760px){.sets{grid-template-columns:minmax(0,1fr);gap:44px}.lead .sets p{min-height:0}.sets ul{margin-top:20px;grid-template-columns:repeat(2,minmax(0,148px))}}
 </style>
 <section class="band lead" id="work" aria-labelledby="h-work">
   <div>
     <h2 id="h-work">These are the projects that stand out to me.</h2>
     <p>I’ve built more than these, but these six are the ones I’m proudest to show. Some I made alone, and some with a team.</p>
   </div>
-  <ul>
-    <li><a href="#brokewhy" style="--c:#2b3bff">brokewhy</a></li><li><a href="#leakwhy" style="--c:#ff5b2b">leakwhy</a></li><li><a href="#compass" style="--c:#007a42">COMPASS</a></li><li><a href="#nudge" style="--c:#ffd12e">Nudge</a></li><li><a href="#vyron" style="--c:#0a0a0a">VYRON</a></li><li><a href="#stpaul" style="--c:#ffb9cc">St. Paul</a></li>
-  </ul>
+  <div class="sets">
+    <div><h3>The why series</h3><p>Command line tools that explain a problem, not only point at it.</p><ul><li><a href="#brokewhy" style="--c:#2b3bff">brokewhy</a></li><li><a href="#leakwhy" style="--c:#ff5b2b">leakwhy</a></li></ul></div>
+    <div><h3>For students</h3><p>Made for college life, from hard days to deadlines.</p><ul><li><a href="#compass" style="--c:#007a42">COMPASS</a></li><li><a href="#nudge" style="--c:#ffd12e">Nudge</a></li></ul></div>
+    <div><h3>For health</h3><p>One takes care of people, and one takes care of pets.</p><ul><li><a href="#vyron" style="--c:#0a0a0a">VYRON</a></li><li><a href="#stpaul" style="--c:#ffb9cc">St. Paul</a></li></ul></div>
+  </div>
 </section>
 <section id="panels" aria-label="Projects">
   <article class="panel broke" id="brokewhy">
     <div>
+      <p class="cat">The why series, 1 of 2</p>
       <h3>brokewhy</h3>
       <p class="say">Your code worked yesterday and today it doesn’t. brokewhy reads the error, goes back through the git history, and names the commit that most likely broke it.</p>
       <div class="chart"><p>Found on the first guess, out of 82 bugs planted in 21 open source projects</p>
@@ -191,6 +198,7 @@ main{margin-left:var(--side)}
 
   <article class="panel leak" id="leakwhy">
     <div>
+      <p class="cat">The why series, 2 of 2</p>
       <h3>leakwhy</h3>
       <p class="say">Finds where personal data leaks out of a program, which commit started the leak, and why that line was added in the first place.</p>
       <p class="more">When the history doesn’t say why, leakwhy says so. It never guesses a reason.</p>
@@ -202,6 +210,7 @@ main{margin-left:var(--side)}
 
   <article class="panel compass" id="compass">
     <div>
+      <p class="cat">For students, 1 of 2</p>
       <h3>COMPASS</h3>
       <p class="say">A place for students to ask for help without giving their name. They talk to a trained student by chat or voice, and staff supervise every case.</p>
       <p class="more">I’m the lead developer. It was made for Project Dial-A-Friend at Divine Word College of Calapan, with six roles, emergency alerts and referrals to professionals.</p>
@@ -213,6 +222,7 @@ main{margin-left:var(--side)}
 
   <article class="panel nudge" id="nudge">
     <div>
+      <p class="cat">For students, 2 of 2</p>
       <h3>Nudge</h3>
       <p class="say">An Android planner that puts a student’s tasks, classes, focus sessions and study buddy in one app.</p>
       <p class="more">Tasks, classes and streaks stay on the phone. Only the study buddy and the weather need the internet.</p>
@@ -224,6 +234,7 @@ main{margin-left:var(--side)}
 
   <article class="panel vyron" id="vyron">
     <div>
+      <p class="cat">For health, 1 of 2</p>
       <h3>VYRON</h3>
       <p class="say">Tell it your goal, experience and equipment, and it makes a workout plan. Then you follow the plan on screen and log every set.</p>
       <p class="more">An AI coach answers questions along the way. It is a personal project, still in development. The screens show sample data.</p>
@@ -235,6 +246,7 @@ main{margin-left:var(--side)}
 
   <article class="panel paul" id="stpaul">
     <div>
+      <p class="cat">For health, 2 of 2</p>
       <h3>St. Paul Pet Clinic</h3>
       <p class="say">A clinic system that follows each visit from the appointment to the bill. I built it with a partner.</p>
       <p class="more">Administrators, staff and pet owners each get their own dashboard, and overlapping bookings are blocked.</p>

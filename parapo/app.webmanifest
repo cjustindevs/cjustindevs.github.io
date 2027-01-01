@@ -1,3 +1,3 @@
-{ "id": "parapo", "name": "ParaPo", "short_name": "ParaPo", "description": "See when your ride comes, and if it has a seat.", "lang": "en", "start_url": "./", "scope": "./", "display": "standalone", "orientation": "portrait", "background_color": "#ffffff", "theme_color": "#eceff4", "categories": ["travel", "navigation"],
+{ "id": "parapo", "name": "ParaPo", "short_name": "ParaPo", "description": "See when your ride comes, and if it has a seat.", "lang": "en", "start_url": "app.html", "scope": "./", "display": "standalone", "orientation": "portrait", "background_color": "#ffffff", "theme_color": "#eceff4", "categories": ["travel", "navigation"],
   "icons": [ { "src": "img/icon-192.png", "sizes": "192x192", "type": "image/png" }, { "src": "img/icon-512.png", "sizes": "512x512", "type": "image/png" }, { "src": "img/icon-mask.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" } ],
   "shortcuts": [ { "name": "Driver", "url": "driver.html" } ] }

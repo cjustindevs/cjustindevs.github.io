@@ -112,7 +112,7 @@ main{margin-left:var(--side)}
     <p>Software developer in Oriental Mindoro, Philippines. I build whole systems, from the database to the screens people use every day.</p>
     <div><a class="btn" href="#work">See my work</a><a class="btn line" href="#contact">Contact me</a></div>
   </div>
-  <nav class="pick" aria-label="Projects"><ul><li><a href="#brokewhy">brokewhy</a></li><li><a href="#leakwhy">leakwhy</a></li><li><a href="#compass">COMPASS</a></li><li><a href="#stpaul">St. Paul</a></li><li><a href="#nudge">Nudge</a></li><li><a href="#vyron">VYRON</a></li></ul></nav>
+  <nav class="pick" aria-label="Projects"><ul><li><a href="#brokewhy">brokewhy</a></li><li><a href="#leakwhy">leakwhy</a></li><li><a href="#compass">COMPASS</a></li><li><a href="#stpaul">St. Paul</a></li><li><a href="#parapo">ParaPo</a></li><li><a href="#nudge">Nudge</a></li><li><a href="#vyron">VYRON</a></li></ul></nav>
 </section>
 
 <style>
@@ -141,6 +141,9 @@ main{margin-left:var(--side)}
 .nudge .tel{width:30.5%;align-self:flex-start}.nudge .tel:nth-child(2){margin-top:5%}.nudge .tel:nth-child(3){margin-top:10%}
 .vyron{--g:#0a0a0a;--t:#fff}.vyron .wide+.wide{width:72%;margin:-16% 0 0 -2%;position:relative}.vyron .wide{outline:1px solid #ffffff2b}
 .paul{--g:#ffb9cc;--t:#0a0a0a}
+.parapo{--g:#e0111f;--t:#fff}.parapo .shot{display:flex;justify-content:center;gap:5%;padding-right:var(--pad);align-items:flex-start}
+.parapo .tel{width:min(44%,300px);flex:none}.parapo .tel+.tel{margin-top:9%}.parapo div.tel{position:relative;aspect-ratio:390/844;overflow:hidden;background:#fff}.parapo div.tel img{width:100%;height:100%;object-fit:cover}.parapo iframe{position:absolute;left:0;top:0;width:390px;height:844px;border:0;transform-origin:0 0}
+@media(max-width:1000px){.parapo .shot{padding-right:0}}
 .visit{position:relative;padding-right:var(--pad);display:grid}
 .visit li{display:grid;grid-template-columns:clamp(44px,6vw,92px) 1fr;gap:20px;padding:clamp(14px,2vw,24px) 0;position:relative;align-items:center}
 .visit li::before{content:"";width:100%;aspect-ratio:1;border-radius:50%;background:var(--t);z-index:1}
@@ -174,12 +177,12 @@ main{margin-left:var(--side)}
 <section class="band lead" id="work" aria-labelledby="h-work">
   <div>
     <h2 id="h-work">These are the projects that stand out to me.</h2>
-    <p>I’ve built more than these, but these six are the ones I’m proudest to show. Some I made alone, and some with a team.</p>
+    <p>I’ve built more than these, but these seven are the ones I’m proudest to show. Some I made alone, and some with a team.</p>
   </div>
   <div class="sets">
     <div><canvas data-sign="why" aria-hidden="true"></canvas><h3>The why series</h3><p>Command line tools that explain a problem, not only point at it.</p><ul><li><a href="#brokewhy" style="--c:#2b3bff">brokewhy</a></li><li><a href="#leakwhy" style="--c:#ff5b2b">leakwhy</a></li></ul></div>
     <div><canvas data-sign="care" aria-hidden="true"></canvas><h3>The care systems</h3><p>Web systems for people who look after others.</p><ul><li><a href="#compass" style="--c:#007a42">COMPASS</a></li><li><a href="#stpaul" style="--c:#ffb9cc">St. Paul</a></li></ul></div>
-    <div><canvas data-sign="day" aria-hidden="true"></canvas><h3>The daily apps</h3><p>For what you do every day, from deadlines to workouts.</p><ul><li><a href="#nudge" style="--c:#ffd12e">Nudge</a></li><li><a href="#vyron" style="--c:#0a0a0a">VYRON</a></li></ul></div>
+    <div><canvas data-sign="day" aria-hidden="true"></canvas><h3>The daily apps</h3><p>For what you do every day, from the ride to class to the workout after it.</p><ul><li><a href="#parapo" style="--c:#e0111f">ParaPo</a></li><li><a href="#nudge" style="--c:#ffd12e">Nudge</a></li><li><a href="#vyron" style="--c:#0a0a0a">VYRON</a></li></ul></div>
   </div>
 </section>
 <section id="panels" aria-label="Projects">
@@ -232,9 +235,21 @@ main{margin-left:var(--side)}
     <ul class="visit"><li><div><b>Appointment</b><span>Booked in an open time slot</span></div></li><li><div><b>Medical record</b><span>Visits, vaccines and prescriptions</span></div></li><li><div><b>Billing</b><span>Services and medicines in one bill</span></div></li><li><div><b>PDF receipt</b><span>Ready after every payment</span></div></li></ul>
   </article>
 
+  <article class="panel parapo" id="parapo">
+    <div>
+      <p class="cat">The daily apps, 1 of 3</p>
+      <h3>ParaPo</h3>
+      <p class="say">You’re on a provincial road, waiting for a jeepney. ParaPo shows when the next one comes, how many seats it has now, and how likely you are to get one.</p>
+      <p class="more">The driver taps once for each passenger, and only while stopped. It is a working draft. The demo uses an invented route, and it still needs a test on a real road.</p>
+      <p class="with">Installable web app in JavaScript with a small Node.js server. The driver can keep counting without signal.</p>
+      <a class="btn" href="parapo/demo.html">Try ParaPo</a><a class="there" href="https://github.com/cjustindevs/ParaPo">ParaPo on GitHub</a>
+    </div>
+    <div class="shot"><div class="tel" id="ride" data-app="parapo/index.html"><img loading="lazy" src="img/parapo-commuter.webp" width="560" height="1212" alt="ParaPo commuter screen: a ride is 24 minutes away with two seats left"></div><img class="tel" loading="lazy" src="img/parapo-driver.webp" width="560" height="1212" alt="ParaPo driver screen with two large buttons, Board and Paid or Exit"></div>
+  </article>
+
   <article class="panel nudge" id="nudge">
     <div>
-      <p class="cat">The daily apps, 1 of 2</p>
+      <p class="cat">The daily apps, 2 of 3</p>
       <h3>Nudge</h3>
       <p class="say">An Android planner that puts a student’s tasks, classes, focus sessions and study buddy in one app.</p>
       <p class="more">Tasks, classes and streaks stay on the phone. Only the study buddy and the weather need the internet.</p>
@@ -246,7 +261,7 @@ main{margin-left:var(--side)}
 
   <article class="panel vyron" id="vyron">
     <div>
-      <p class="cat">The daily apps, 2 of 2</p>
+      <p class="cat">The daily apps, 3 of 3</p>
       <h3>VYRON</h3>
       <p class="say">Tell it your goal, experience and equipment, and it makes a workout plan. Then you follow the plan on screen and log every set.</p>
       <p class="more">An AI coach answers questions along the way. It is a personal project, still in development. The screens show sample data.</p>
@@ -385,8 +400,8 @@ main{margin-left:var(--side)}
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const LAST="data:image/png;base64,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";
-const USED={brokewhy:['brokewhy','#3d74ff'],leakwhy:['leakwhy','#ff5b2b'],compass:['COMPASS','#12b067'],nudge:['Nudge','#ffd12e'],vyron:['VYRON','#fff'],paul:['St. Paul Pet Clinic','#ff8fb0'],play:['Playventory','#a98bff'],able:['PLAYABLE','#9a9a9a']};
-const TOOLS=[['Web','Laravel, ASP.NET Core, JavaScript, Alpine.js, Tailwind CSS',['compass','vyron','paul','play','able']],['Mobile','Kotlin, Jetpack Compose, Room',['nudge']],['Developer tools','Python, Git, tree-sitter',['brokewhy','leakwhy']],['Data','PostgreSQL, MySQL, SQL',['compass','vyron','paul']],['AI features','Groq API',['vyron','nudge']],['Shipping','Docker, Render, GitHub Actions',['compass','vyron','brokewhy']],['Languages','PHP, JavaScript, Python, Kotlin, C#, Java',[]]];
+const USED={brokewhy:['brokewhy','#3d74ff'],leakwhy:['leakwhy','#ff5b2b'],compass:['COMPASS','#12b067'],nudge:['Nudge','#ffd12e'],vyron:['VYRON','#fff'],parapo:['ParaPo','#ff4450'],paul:['St. Paul Pet Clinic','#ff8fb0'],play:['Playventory','#a98bff'],able:['PLAYABLE','#9a9a9a']};
+const TOOLS=[['Web','Laravel, ASP.NET Core, JavaScript, Node.js, Alpine.js, Tailwind CSS',['compass','vyron','paul','parapo','play','able']],['Mobile','Kotlin, Jetpack Compose, Room',['nudge']],['Developer tools','Python, Git, tree-sitter',['brokewhy','leakwhy']],['Data','PostgreSQL, MySQL, SQL',['compass','vyron','paul']],['AI features','Groq API',['vyron','nudge']],['Shipping','Docker, Render, GitHub Actions',['compass','vyron','brokewhy']],['Languages','PHP, JavaScript, Python, Kotlin, C#, Java',[]]];
 $('#toolrows').innerHTML=TOOLS.map(([n,w,u])=>`<div><b>${n}</b><div><p>${w}</p>${u.length?`<span>${u.map(k=>`<i style="--c:${USED[k][1]}">${USED[k][0]}</i>`).join('')}</span>`:''}</div></div>`).join('');
 
 /* ---------- small things ---------- */
@@ -512,11 +527,14 @@ const SIGNS={
   at:[(u,v,T)=>spin(u,v,Math.sin(T*.9)*.05,.5,.64),(u,v,T)=>{const t=T%2.6,h=t<1.1?Math.abs(Math.sin(t/1.1*Math.PI*2))*.05*(1.2-t):0;return[u,v+h]}]},
  care:{go:['compass','stpaul'],ink:['#007a42','#ff9db7'],parts:[sheet(half(true)),sheet(half(false))],
   at:[0,1].map(i=>(u,v,T)=>{const k=1+beat(T)-.02;return[.5+(u-.5)/k,.5+(v-.5)/k]})},
- day:{go:['nudge','vyron'],ink:['#ffc400','#0a0a0a'],
-  parts:[sheet(g=>{g.beginPath();g.arc(50,50,23,0,7);g.fill();g.lineWidth=6.4;for(let i=0;i<12;i++){const a=i*Math.PI/6;g.beginPath();g.moveTo(50+Math.cos(a)*32,50+Math.sin(a)*32);g.lineTo(50+Math.cos(a)*43,50+Math.sin(a)*43);g.stroke()}}),sheet(g=>{g.beginPath();g.arc(50,50,42,0,7);g.fill();g.globalCompositeOperation='destination-out';g.beginPath();g.arc(33,37,36,0,7);g.fill()})],
-  at:[(u,v,T)=>{const y=.36+Math.sin(T*.55)*.025;const[a,b]=spin(u,v,T*.16,.37,y);return[.5+(a-.37)/.82,.5+(b-y)/.82]},(u,v,T)=>{const y=.72-Math.sin(T*.55)*.025;return[.5+(u-.72)/.6,.5+(v-y)/.6]}]}};
+ day:{go:['nudge','vyron','parapo'],ink:['#ffc400','#0a0a0a','#e0111f'],
+  parts:[sheet(g=>{g.beginPath();g.arc(50,50,23,0,7);g.fill();g.lineWidth=6.4;for(let i=0;i<12;i++){const a=i*Math.PI/6;g.beginPath();g.moveTo(50+Math.cos(a)*32,50+Math.sin(a)*32);g.lineTo(50+Math.cos(a)*43,50+Math.sin(a)*43);g.stroke()}}),sheet(g=>{g.beginPath();g.arc(50,50,42,0,7);g.fill();g.globalCompositeOperation='destination-out';g.beginPath();g.arc(33,37,36,0,7);g.fill()}),sheet(g=>{const cut=(x,y,w,h)=>{g.globalCompositeOperation='destination-out';g.fillRect(x,y,w,h);g.globalCompositeOperation='source-over'};
+   g.beginPath();g.moveTo(3,30);g.lineTo(70,30);g.lineTo(77,48);g.lineTo(95,51);g.lineTo(97,67);g.lineTo(3,67);g.closePath();g.fill();
+   for(const x of[9,24,39])cut(x,37,11,11);cut(55,37,11,11);cut(3,54.5,70,2.6);
+   g.globalCompositeOperation='destination-out';for(const x of[22,82]){g.beginPath();g.arc(x,67,10.5,0,7);g.fill()}g.globalCompositeOperation='source-over';for(const x of[22,82]){g.beginPath();g.arc(x,68,7.4,0,7);g.fill()}})],
+  at:[(u,v,T)=>{const y=.28+Math.sin(T*.55)*.02;const[a,b]=spin(u,v,T*.16,.3,y);return[.5+(a-.3)/.62,.5+(b-y)/.62]},(u,v,T)=>{const y=.3-Math.sin(T*.55)*.02;return[.5+(u-.77)/.5,.5+(v-y)/.5]},(u,v,T)=>{const x=.5+Math.sin(T*.5)*.03,y=.755+Math.abs(Math.sin(T*3.1))*-.008;return[.5+(u-x)/.94,.5+(v-y)/.94]}]}};
 class Sign{
- constructor(cv,d){this.cv=cv;this.d=d;this.x=cv.getContext('2d');this.p={x:0,y:0,f:0,on:0};this.w=[1,1];this.hot=-1;this.t0=0;this.seen=false;
+ constructor(cv,d){this.cv=cv;this.d=d;this.x=cv.getContext('2d');this.p={x:0,y:0,f:0,on:0};this.w=d.parts.map(()=>1);this.n=d.parts.length;this.hot=-1;this.t0=0;this.seen=false;
   const at=e=>{const r=cv.getBoundingClientRect();this.p.x=e.clientX-r.left;this.p.y=e.clientY-r.top;this.p.on=1};
   cv.addEventListener('pointermove',e=>{at(e);cv.style.cursor=this.hit()<0?'':'pointer'});cv.addEventListener('pointerdown',at);
   for(const n of['pointerleave','pointerup','pointercancel'])cv.addEventListener(n,e=>{if(n==='pointerleave'||e.pointerType!=='mouse')this.p.on=0});
@@ -524,19 +542,22 @@ class Sign{
   d.go.forEach((g,i)=>{const a=document.querySelector(`.sets a[href="#${g}"]`);for(const[n,v]of[['pointerenter',i],['focus',i],['pointerleave',-1],['blur',-1]])a.addEventListener(n,()=>{this.hot=v})});
   this.ro=new ResizeObserver(()=>this.fit());this.ro.observe(cv);
   this.io=new IntersectionObserver(e=>{const on=e[0].isIntersecting;if(on&&!this.t0)this.t0=performance.now();if(on&&!this.seen){this.seen=true;this.loop()}this.seen=on},{threshold:.12});this.io.observe(cv);this.fit()}
- hit(){const T=this.T||0,u=(this.p.x-this.ox)/this.S,v=(this.p.y-this.oy)/this.S;for(let i=1;i>=0;i--){if(this.d.parts[i](...this.d.at[i](u,v,T))>.4)return i}return -1}
+ hit(){const T=this.T||0,u=(this.p.x-this.ox)/this.S,v=(this.p.y-this.oy)/this.S;for(let i=this.n-1;i>=0;i--){if(this.d.parts[i](...this.d.at[i](u,v,T))>.4)return i}return -1}
  fit(){const r=this.cv.getBoundingClientRect(),k=Math.min(2,devicePixelRatio||1);if(!r.width)return;this.W=r.width;this.H=r.height;this.cv.width=r.width*k;this.cv.height=r.height*k;this.x.setTransform(k,0,0,k,0,0);this.S=Math.min(this.W,this.H)*.94;this.ox=(this.W-this.S)/2;this.oy=(this.H-this.S)/2;
   const s=this.s=this.S/50,dy=s*.866;this.g=[];for(let j=0,y=dy/2;y<this.H;j++,y+=dy)for(let x=s/2+(j&1)*s/2;x<this.W;x+=s)this.g.push([x,y]);this.paint(performance.now())}
- loop(t=performance.now()){if(!this.seen)return;this.p.f+=((this.p.on?1:0)-this.p.f)*.1;for(const i of[0,1])this.w[i]+=((this.hot<0||this.hot===i?1:.14)-this.w[i])*.14;this.paint(t);if(!calm)requestAnimationFrame(u=>this.loop(u))}
- paint(t){const c=this.x,s=this.s,T=this.T=calm?1:t/1000,D=this.d,P=this.p,q=s*9,L=[[],[],[]];if(!this.g)return;c.clearRect(0,0,this.W,this.H);const age=calm?9:this.t0?(t-this.t0)/1000:0;
-  for(const[x,y]of this.g){const u=(x-this.ox)/this.S,v=(y-this.oy)/this.S;let m=0,k=2;for(let i=0;i<2;i++){const a=D.parts[i](...D.at[i](u,v,T));if(a>m&&a>.1){m=a;k=i}}
+ loop(t=performance.now()){if(!this.seen)return;this.p.f+=((this.p.on?1:0)-this.p.f)*.1;for(let i=0;i<this.n;i++)this.w[i]+=((this.hot<0||this.hot===i?1:.14)-this.w[i])*.14;this.paint(t);if(!calm)requestAnimationFrame(u=>this.loop(u))}
+ paint(t){const c=this.x,s=this.s,T=this.T=calm?1:t/1000,D=this.d,P=this.p,q=s*9,N=this.n,L=Array.from({length:N+1},()=>[]);if(!this.g)return;c.clearRect(0,0,this.W,this.H);const age=calm?9:this.t0?(t-this.t0)/1000:0;
+  for(const[x,y]of this.g){const u=(x-this.ox)/this.S,v=(y-this.oy)/this.S;let m=0,k=N;for(let i=0;i<N;i++){const a=D.parts[i](...D.at[i](u,v,T));if(a>m&&a>.1){m=a;k=i}}
    const d=Math.hypot(u-.5,v-.5),z=Math.min(1,Math.max(0,(age-d*1.1)/.55)),e=1-(1-z)**3,sh=.5+.5*Math.sin(u*5.2+v*6.4-T*1.3);
-   let r=k<2?Math.sqrt(m)*(.37+.2*sh)*e*this.w[k]:0;if(r<.075){r=.075;k=2}let px=x,py=y;
-   if(P.f>.01){const ax=x-P.x,ay=y-P.y,h=Math.hypot(ax,ay);if(h<q){const f=(1-h/q)**2*P.f;px+=ax/(h||1)*f*s*2.4;py+=ay/(h||1)*f*s*2.4;if(k<2)r*=1-f*.45;else r+=f*.16}}
+   let r=k<N?Math.sqrt(m)*(.37+.2*sh)*e*this.w[k]:0;if(r<.075){r=.075;k=N}let px=x,py=y;
+   if(P.f>.01){const ax=x-P.x,ay=y-P.y,h=Math.hypot(ax,ay);if(h<q){const f=(1-h/q)**2*P.f;px+=ax/(h||1)*f*s*2.4;py+=ay/(h||1)*f*s*2.4;if(k<N)r*=1-f*.45;else r+=f*.16}}
    L[k].push(px,py,r*s)}
-  ['#bdbdbd',...D.ink].forEach((col,n)=>{const l=L[n?n-1:2];c.fillStyle=col;c.beginPath();for(let i=0;i<l.length;i+=3){c.moveTo(l[i]+l[i+2],l[i+1]);c.arc(l[i],l[i+1],l[i+2],0,6.2832)}c.fill()})}
+  ['#bdbdbd',...D.ink].forEach((col,n)=>{const l=L[n?n-1:N];c.fillStyle=col;c.beginPath();for(let i=0;i<l.length;i+=3){c.moveTo(l[i]+l[i+2],l[i+1]);c.arc(l[i],l[i+1],l[i+2],0,6.2832)}c.fill()})}
 }
 $$('[data-sign]').forEach(c=>new Sign(c,SIGNS[c.dataset.sign]));
+
+/* on a large screen the ParaPo phone runs the real app */
+const ride=$('#ride');if(ride.dataset.app&&innerWidth>1000&&!calm)new IntersectionObserver((e,o)=>{if(!e[0].isIntersecting)return;o.disconnect();const f=document.createElement('iframe');f.src=ride.dataset.app;f.title='ParaPo, running with simulated vehicles';const fit=()=>{f.style.transform=`scale(${ride.clientWidth/390})`;f.style.height=ride.clientHeight*390/ride.clientWidth+'px'};new ResizeObserver(fit).observe(ride);fit();ride.append(f)},{rootMargin:'300px'}).observe(ride);
 
 (async()=>{
  const end=await load(LAST);for(let i=0;i<end.d.length;i+=4){end.d[i+3]=end.d[i];end.d[i]=end.d[i+1]=end.d[i+2]=255}

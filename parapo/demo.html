@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ParaPo demo</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="ParaPo">
+<meta name="theme-color" content="#eceff4">
+<link rel="manifest" href="app.webmanifest">
+<link rel="apple-touch-icon" href="img/touch-icon.png">
+<meta name="description" content="Try ParaPo from both sides: tap as the driver, and watch the commuter's page change.">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="demo.css">
+</head>
+<body>
+<section class="intro"><img src="img/logo.svg" alt="ParaPo" width="230"><h1>Know when your ride comes, and if it has a seat.</h1><p>You are the driver of PUV-01. When it stops, tap once for each person who gets on or off. The commuter’s phone changes right away.</p><p class="note">The road, stops, fares and passengers are invented. No real vehicle is shown.</p></section>
+<div class="tabs" role="tablist"><button role="tab" aria-selected="true" aria-controls="p2" id="t2">Commuter</button><button role="tab" aria-selected="false" aria-controls="p1" id="t1">Driver</button></div>
+<section class="side" id="p1" role="tabpanel" aria-labelledby="t1"><h2>Driver</h2><div class="phone"><iframe title="Driver app" data-src="driver.html"></iframe></div></section>
+<section class="side show" id="p2" role="tabpanel" aria-labelledby="t2"><h2>Commuter</h2><div class="phone"><iframe title="Commuter page" data-src="index.html"></iframe></div></section>
+<script src="config.js"></script>
+<script type="module" src="js/demo.js"></script>
+</body>
+</html>

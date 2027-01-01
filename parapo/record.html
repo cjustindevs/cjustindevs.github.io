@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ParaPo route recorder</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="driver.css">
+</head>
+<body class="driver">
+<div id="app"><div class="login"><img src="img/logo.svg" alt="ParaPo" width="170"><h1>Record a route</h1><p>Ride the whole route once as a passenger, from the first terminal to the last. Keep this page open and the screen on. Tap Add stop each time the vehicle reaches a stop.</p>
+<p id="state" class="off" role="status">Not recording</p>
+<button class="btn red" id="go">Start recording</button><button class="btn" id="stop" disabled>Add stop here</button>
+<section class="sec"><h2>Stops</h2><ol id="list" class="reports"></ol></section>
+<button class="btn quiet" id="save" disabled>Save route file</button><p class="note">Put the file on your server as <b>data/route.json</b>, then set the terminals and the official fare inside it. Everything stays on this phone until you save it.</p></div></div>
+<script type="module" src="js/record.js"></script>
+</body>
+</html>

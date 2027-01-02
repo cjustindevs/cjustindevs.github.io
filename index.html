@@ -82,7 +82,7 @@ main{margin-left:var(--side)}
 .intro div{display:flex;flex-wrap:wrap;gap:10px}.intro .line{background:#fff}.intro .line:hover{background:var(--ink)}
 .pick{position:absolute;z-index:3;right:var(--pad);bottom:5.5%;width:min(29%,370px)}
 .pick ul{display:grid;justify-items:end;gap:0}
-.pick a{display:flex;align-items:center;min-height:36px;font-size:clamp(17px,1.4vw,21px);text-decoration:none;position:relative}
+.pick a{display:flex;align-items:center;min-height:32px;font-size:clamp(17px,1.4vw,21px);text-decoration:none;position:relative}
 .pick a::after{content:"";position:absolute;left:0;right:0;bottom:4px;height:2px;background:var(--ink);transform:scaleX(0);transform-origin:right;transition:transform .3s}
 .pick a:hover::after{transform:none}
 @media(max-width:1000px){.stage{top:52px}}
@@ -112,7 +112,7 @@ main{margin-left:var(--side)}
     <p>Software developer in Oriental Mindoro, Philippines. I build whole systems, from the database to the screens people use every day.</p>
     <div><a class="btn" href="#work">See my work</a><a class="btn line" href="#contact">Contact me</a></div>
   </div>
-  <nav class="pick" aria-label="Projects"><ul><li><a href="#brokewhy">brokewhy</a></li><li><a href="#leakwhy">leakwhy</a></li><li><a href="#compass">COMPASS</a></li><li><a href="#stpaul">St. Paul</a></li><li><a href="#parapo">ParaPo</a></li><li><a href="#nudge">Nudge</a></li><li><a href="#vyron">VYRON</a></li></ul></nav>
+  <nav class="pick" aria-label="Projects"><ul><li><a href="#brokewhy">brokewhy</a></li><li><a href="#leakwhy">leakwhy</a></li><li><a href="#fixwhy">fixwhy</a></li><li><a href="#compass">COMPASS</a></li><li><a href="#stpaul">St. Paul</a></li><li><a href="#parapo">ParaPo</a></li><li><a href="#nudge">Nudge</a></li><li><a href="#vyron">VYRON</a></li></ul></nav>
 </section>
 
 <style>
@@ -134,7 +134,7 @@ main{margin-left:var(--side)}
 .chart b{display:block;height:34px;background:var(--t);color:var(--g);padding:0 10px;line-height:34px;text-align:right;font-weight:640}
 .chart div+div b{background:color-mix(in srgb,var(--t) 42%,transparent);color:var(--t)}
 .compass{--g:#007a42;--t:#fff}@media(min-width:1001px){.compass h3{font-size:min(6.4vw,104px)}}.compass .wide{width:94%;margin-left:6%}.compass .tel{position:absolute;left:0;bottom:-9%;width:25%;border-radius:22px;border-width:5px}
-.broke{--g:#2b3bff;--t:#fff}.leak{--g:#ff5b2b;--t:#0a0a0a}
+.broke{--g:#2b3bff;--t:#fff}.leak{--g:#ff5b2b;--t:#0a0a0a}.fixw{--g:#19c37d;--t:#0a0a0a}
 .nudge{--g:#ffd12e;--t:#0a0a0a;padding-block:0}.nudge>div:first-child{padding-block:clamp(44px,6vw,84px)}
 .nudge h3.mark{margin:14px 0 6px;line-height:0}.nudge h3 svg{display:block;width:clamp(210px,24vw,370px);height:auto}
 .nudge .shot{align-self:start;padding-top:clamp(44px,8vh,84px)}
@@ -178,10 +178,10 @@ main{margin-left:var(--side)}
 <section class="band lead" id="work" aria-labelledby="h-work">
   <div>
     <h2 id="h-work">These are the projects that stand out to me.</h2>
-    <p>I’ve built more than these, but these seven are the ones I’m proudest to show. Some I made alone, and some with a team.</p>
+    <p>I’ve built more than these, but these eight are the ones I’m proudest to show. Some I made alone, and some with a team.</p>
   </div>
   <div class="sets">
-    <div><canvas data-sign="why" aria-hidden="true"></canvas><h3>The why series</h3><p>Command line tools that explain a problem, not only point at it.</p><ul><li><a href="#brokewhy" style="--c:#2b3bff">brokewhy</a></li><li><a href="#leakwhy" style="--c:#ff5b2b">leakwhy</a></li></ul></div>
+    <div><canvas data-sign="why" aria-hidden="true"></canvas><h3>The why series</h3><p>One finds the commit, one finds the leak, and the last one finds the fix.</p><ul><li><a href="#brokewhy" style="--c:#2b3bff">brokewhy</a></li><li><a href="#leakwhy" style="--c:#ff5b2b">leakwhy</a></li><li><a href="#fixwhy" style="--c:#19c37d">fixwhy</a></li></ul></div>
     <div><canvas data-sign="care" aria-hidden="true"></canvas><h3>The care systems</h3><p>Web systems for people who look after others.</p><ul><li><a href="#compass" style="--c:#007a42">COMPASS</a></li><li><a href="#stpaul" style="--c:#ffb9cc">St. Paul</a></li></ul></div>
     <div><canvas data-sign="day" aria-hidden="true"></canvas><h3>The daily apps</h3><p>For what you do every day, from the ride to class to the workout after it.</p><ul><li><a href="#parapo" style="--c:#e0111f">ParaPo</a></li><li><a href="#nudge" style="--c:#ffd12e">Nudge</a></li><li><a href="#vyron" style="--c:#0a0a0a">VYRON</a></li></ul></div>
   </div>
@@ -189,7 +189,7 @@ main{margin-left:var(--side)}
 <section id="panels" aria-label="Projects">
   <article class="panel broke" id="brokewhy">
     <div>
-      <p class="cat">The why series, 1 of 2</p>
+      <p class="cat">The why series, 1 of 3</p>
       <h3>brokewhy</h3>
       <p class="say">Your code worked yesterday and today it doesn’t. brokewhy reads the error, goes back through the git history, and names the commit that most likely broke it.</p>
       <div class="chart"><p>Found on the first guess, out of 82 bugs planted in 21 open source projects</p>
@@ -202,7 +202,7 @@ main{margin-left:var(--side)}
 
   <article class="panel leak" id="leakwhy">
     <div>
-      <p class="cat">The why series, 2 of 2</p>
+      <p class="cat">The why series, 2 of 3</p>
       <h3>leakwhy</h3>
       <p class="say">Finds where personal data leaks out of a program, which commit started the leak, and why that line was added in the first place.</p>
       <p class="more">When the history doesn’t say why, leakwhy says so. It never guesses a reason.</p>
@@ -210,6 +210,19 @@ main{margin-left:var(--side)}
       <a class="btn" href="https://github.com/cjustindevs/leakwhy">leakwhy on GitHub</a><a class="there" href="#try" data-try="leakwhy">Try it here</a>
     </div>
     <div class="shot"><video class="wide" muted loop playsinline preload="none" poster="img/leakwhy.jpg" width="1120" height="630" src="img/leakwhy.mp4" aria-label="The leakwhy mascot goes back in time to the commit where a leak started"></video></div>
+  </article>
+
+  <article class="panel fixw" id="fixwhy">
+    <div>
+      <p class="cat">The why series, 3 of 3</p>
+      <h3>fixwhy</h3>
+      <p class="say">The other two could tell me why. This one is the missing piece. It finds the commit that caused the bug, puts back only the lines that matter, and shows the fix after the tests pass.</p>
+      <div class="chart"><p>Tried without AI on 35 real bugs from 28 open source Python projects</p>
+        <div>Fixed<b style="width:60%">21</b></div><div>Not yet<b style="width:40%">14</b></div></div>
+      <p class="with">Command line tool in Python. Works on a copy and changes nothing until you say yes. It can only put back what the history remembers, so the other 14 are what I’m working on next.</p>
+      <a class="btn" href="https://github.com/cjustindevs/fixwhy">fixwhy on GitHub</a><a class="there" href="#try" data-try="fixwhy">Try it here</a>
+    </div>
+    <div class="shot"><video class="wide" muted loop playsinline preload="none" poster="img/fixwhy.jpg" width="1120" height="630" src="img/fixwhy.mp4" aria-label="The fixwhy mascot walks back through older versions until one passes, then puts back the two missing lines"></video></div>
   </article>
 
   <article class="panel compass" id="compass">
@@ -291,11 +304,11 @@ main{margin-left:var(--side)}
 <style>
 .try{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:32px clamp(28px,4vw,64px);padding-bottom:0}
 .try p{margin-top:22px;font-size:clamp(18px,1.5vw,21px);line-height:1.45;max-width:24em;text-wrap:pretty}
-.tabs{display:grid;grid-template-columns:1fr 1fr;margin-top:28px;max-width:420px;border-bottom:1px solid var(--ink)}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);margin-top:28px;max-width:460px;border-bottom:1px solid var(--ink)}
 .tabs button{min-height:54px;font-family:"Geist Mono",ui-monospace,Menlo,monospace;font-size:clamp(19px,1.6vw,22px);letter-spacing:-.05em;color:var(--soft);border:1px solid transparent;border-bottom:0;transition:background .25s,color .25s}
 .tabs button:hover{color:var(--ink)}
 .tabs [aria-selected=true],.tabs [aria-selected=true]:hover{background:var(--c);color:#fff;font-weight:500}
-.tabs #t-leakwhy[aria-selected=true]{color:#0a0a0a}
+.tabs #t-leakwhy[aria-selected=true],.tabs #t-fixwhy[aria-selected=true]{color:#0a0a0a}
 .try .cmds{display:grid;gap:10px;margin-top:28px;justify-items:start}
 .try .cmds button{font-family:"Geist Mono",ui-monospace,Menlo,monospace;min-height:48px;padding:0 18px;border:1px solid var(--ink);text-align:left;font-size:16px;letter-spacing:-.03em;transition:background .2s,color .2s}
 .try .cmds button:hover,.try .cmds [aria-pressed=true]{background:var(--ink);color:#fff}
@@ -305,6 +318,7 @@ main{margin-left:var(--side)}
 .term .kv{display:grid;grid-template-columns:5.4em minmax(0,1fr)}
 .term .kv i{font-style:normal;color:#9a9a9a}
 .term .red{color:#ff7a59;font-weight:600}.term .blue{color:#86a8ff;font-weight:600}.term .dim{color:#9a9a9a}.term .you{color:#fff;font-weight:600}.term .del{background:#4a1712;color:#ffb4a2}.term .add{background:#123d28;color:#a9efc8}
+.term .yn{display:flex;gap:10px;padding:8px 0 4px}.term .yn button{min-height:48px;min-width:84px;padding:0 18px;border:1px solid #6b6b6b;color:#fff;font:inherit;font-size:16px}.term .yn button:hover{background:#fff;color:#0a0a0a}.term .yn button:first-child{background:#19c37d;border-color:#19c37d;color:#0a0a0a;font-weight:600}.term .ok{color:#4fe3a3;font-weight:600}
 .term form{display:flex;align-items:center;gap:10px;border-top:1px solid #333;padding:0 clamp(16px,2vw,28px)}
 .term input{flex:1;height:54px;background:none;border:0;color:#fff;font:inherit;font-size:16px;outline:0}
 .term input::placeholder{color:#8d8d8d}.term form:focus-within{box-shadow:inset 0 2px #86a8ff}
@@ -317,6 +331,7 @@ main{margin-left:var(--side)}
     <div class="tabs" role="tablist" aria-label="Choose a tool">
       <button type="button" role="tab" id="t-brokewhy" data-t="brokewhy" aria-selected="true" aria-controls="term" style="--c:#2b3bff">brokewhy</button>
       <button type="button" role="tab" id="t-leakwhy" data-t="leakwhy" aria-selected="false" aria-controls="term" tabindex="-1" style="--c:#ff5b2b">leakwhy</button>
+      <button type="button" role="tab" id="t-fixwhy" data-t="fixwhy" aria-selected="false" aria-controls="term" tabindex="-1" style="--c:#19c37d">fixwhy</button>
     </div>
     <p id="trytext">A small tutoring app keeps crashing. Ask git blame first, then ask brokewhy, and see who gets it right.</p>
     <div class="cmds" id="cmds"></div>
@@ -429,8 +444,8 @@ main{margin-left:var(--side)}
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const LAST="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAJYAAABlCAAAAACKbEWJAAAPgElEQVR42pWby4/k11XHv+feW7/qV/X0w+NJ+4EDmSAHhEkEkSASiojiVQTJJhJCKEhsWCLxL7BFYoUUxAYWFiwisUAWEhKRECYGGwJyPGOPPZkw4xnPu6e7qh/1uuewuK9zf/Wr8dT9Vf2qeqa66tTnnsf3nvtrQmtsGzLGhFN+yP+WbkSG8gARCKD0FgKIQMpgERYWLrd4Uk+EmWWU3sLVRg0qo6qn8T+iYS27glHUsgrCIiJMwsQQEAMCMBmA1ZciIhIiEiwxC1CvJCLKuMhoYAu8MisqZiGAirBYmMmEO6sPkPjIAG0Pu8zaqkF1jGBWsKkDFwASCCTPImVYxAAxADYVBw9l4WDUYRYRNKgWsDSTlV0mskXlW8EwybSSR0U/qt/ec54nRrTLVY61OOwyZNmqLpcvHk8iTAkWivNAWr4VPItokRbVHkbZr5fbZapYLIEIFYUFFgsz++RL8Vk1P4xtPqnN2l6gZNtPi10trw8+T0ICAXQYkpAQEzEAYiEyGZYRZZB2JG3W1pJgNESUI7FzHpG8HhQcK0+iTljBqcKjJ2JPRJ6UayZeg5Eya9BCFe/qoSJGpjWLKUeInkMSxUp5lZGaFTSvzrwFCvFY4QqwamKL0whCpiWIrAoqFh9IMXtiTxRuiGYh27Y9zGYNapeyxtiFx8LLhkSReaFk1GSWiBgWkoAqZAIDQAyEjLRhpYCLIVnTCnOM/Dk6eRGlXGuNyl6mnehzMm07FhNHTuHmyZePApXsgO2hy7By2EVCNnFSTzQysskqEydCJdMMSzuWBFY1qgyadOpzyqECLgKoHIqWoXZpSn6fnStn05S0ilAItIiZOKFKR46XbNi20ykrsFBH62khZqy2yqD4vGTXYmEiQc5KkVSOQZQIVrWeOiOxCIHKv4wipnNFnSNSKKoMz4aZmQ17Np4psiIfwhDkK/FRJ4gCq8bTumk/M8ZWNTuXnwxLWIhzPgqowqFzVfo68bdJmyWywCzHhqKVao7mpWMRxN4aJhWHgZRGRUzEMWf54syt4aqcVRzKGlvuNbLiYHoaQfBHj/j5nblfJ3CMw+RWRe0YyelaRx8tmlUrjhKQMY1pEZa0aeGVqjYgtx9/enbzwPBge7sBF1iFlScKqs8TeYA8tNou+gNOV8OWTyVWtmZXeEX3MkSG5M6dvxlSvz+YvvDazvGLm4ZN8axIqi6ARB2YWjVRtLnl5TmfERAtCFYsuNf0zg8ORwAweHjFX7z8ay89T8zsIyzjjSeiEAM+vLHHErMEcNjSH2Fqn8rDVI8lLrPGOXz/+/fDm44AzEYNLlpkqZPjD215tWBRoGIx7ScAKczaazIteWw825Qq4pc4/I8PJuXdJ6OH79LGnjWmXop0mKOyqJLerhalxsaPqmFZ6wIm1wYW5/Fnf/Hj6sN2Zsc/eml3l5IirIRoZaC0pi8oEIsmOkwseovCqkyxKtQlXVhrrZV3blVmjSd49N5scuAM0RJeihy1zgIzUPNl4yy1Sblwdtap0eu5XhrjH/7bop/MP8EZxa+pbOrgJPksKUFIlN5BJaWELyKt36IUmGkpRCV72Z1BXg+XMXr7FF8eGF9xUklBT1/4uCS4AVfDKnOksLnWPZ6jkxlrzb9/f9gVV2P0Naj2Irc2ThIggYiLT/KaM1ba9NJCN6d/vdimMPPPH9zvMuv0B/h6L85hS+fFdxSxRXCkNQAk0qrqSYRgjE5YLt7SY5XSDv/sf7us2tt98fM9n4xazJltiSDZKrH9lLSo1R0yJp9yY0tVdKMy7uD8ylmHWec788HLa2VhoOWCVJ7eislCKyXQ4lsliUUDXILk4pGhffBGTqWDUfmMX3ruYOOCz4Kq6k9EVMVrJLIKL0i0Wv2Gsp4uqoFU5i/LDmutvTS7Eq3Z3l0/AYDd9d4UF7940N8ZgCpRrLKAFBdrp1SXC4/pyKFFLqgpc9ZFXsnbbv5DpLW1f0IAcOCE1/pfurj94gs+pymBOrSL5/5O8S67pqhQa2GYF6iFVis+rLHWmP3hlWMAwLRv5nsjYG19fWNrd46Lo4MNLXZ1PZairtAiJ0gqhbqKc1nmqDpTElgg5lzz4M1Yegab94y9iAvbzWbjL732JXx9v5q44jycfUr3fvOwa60CqpY53agqgRGI7T76nzCLU7d7b3/NorGmT/aL5tXdTVpMCymdL7hYweWKEbmgVDWyWvBk2RpCNRBz8ud/mZJ8f+MFO3brPddbf3Xv2+sN5oUItzwptU7CMrf0NIVFjNT987QYLr8UjvoFMcY5tHDH2Mx53e/MGks8n4+n9s3dNa2KrBLcdmkDlOr+hqmakVQLQav0hVVC1hhjnfmrv76Zehr9vqV5z7l+s3bxzm+A09fk3N4Nvcr8lWOrqc0m+xbU2VArCssugZro1Km3L/3k46RKDTlPZIyxYHn/0udygdXeDZ0pcnFUEwFxaqGlkumS2Cwaw+aOIT76059Eqy4aizNjnHFNfxN3X39ZdNs7oUr9JYVN82IRTrSgcZUgUEFZJzQVqXbj6oexIjabFiBjrDOud2lr/2APeTtD5UydWVXmKjJC0VK1hwotMnqnZ3FDyFqDt970L94BAGz2wOKsa3puc2f+i3/kZp49M/vQx1XIqm2oTDGFm6IFtVxSvoV2UlvcFHp5/v4rxyFvbURV2XM9Obr3ld0Y0dDAUCu8UrM7aNWRWDdyS/O2SJ30MkOGTmdb14ZbPT/EZkMAYJv+2rr8pnnFM3vPzD6MhK01JHkcp6hltn3KfT8sOpBCg+KBUP8lwn54vGHW+xc2TAOyzgLONVt739mqQr+QkuJbtSAuoeioc+jqbRb8PbeOpuc3eqMPr93tS09AGwZkrQE1/aa39esHc58xsWfvPYdb+JGXDGEWdsIgJiZhIsl7V0ypbV5anKWbHpmdPv5vXLvut9a864XGgjXGuh4xix+vzyFqS6TeekuNEyLD6aTHElpds6lmkQjj2zfuX719Nj0ELg+8AGSsddTfenXrk1NpnvutX/ZzP/d+Ps/QEq985FGehjawuLAJSRw+L1ntUxOKPBSw0Eknwsm9+6fvfnpyMgKA6xf21g15JgNjX/72F0Y3fizUhMpcWj+l65972Gjv3WUCrurcYhmzqsWL0TV558GT8+ksSuVjv78lRNba/je++/N8YfDc6fN7fu4zrbmfK2DhiCmtjs8YiGL7VNrKVaMnLaMoq8v4Mkyv3Xzr1uh8/CQvLKbHD40hMiDZO7DS23t+vXyQOipFwlqS1PEKh4VcWRlWLaeCeUfXf3h3NKrWOAAeYGd7fb239l9feIXZ51zl5z7ASofys4DKd8VkiMQMgvTmXuxuEurm9OTW0WwU2mvVODoCcGfnyle/u8Ps65RVNWXL7lO1ZafdyFU8sk3VFl7don5w9Udnj7FsuCf7OFqj6D6+MJtHX0sPPvw/+4xLY7MNoHd40OpEUX0n0PT86nlvusysw937967cH9GGZE8Wn/xJuxTLEteKy1djqjVEJbLs4ub50bv/fGey1Crs3V3D4cPD48FagpIQxR/Ls8RK1YL0VcROG70p1pYMdZuOAIzv3z3C8tEfn81nxw9+9tOjS71WgZFck+uFQ71+jY2kreg9xemXNF2D5Hhw9+0nT7Fq+wgYws/nN37hcT/7VwVlrs7ZsXLljF/FThtU3tVlmPL4Oa6dT5abNQGAybmbjK/fd5/zJXVpaF1OJbqNFLcL8uUCpDZUFlpPIoLh9f98eILPHMcXxu7xZJbikStcXSPmrzzrFtOGFC966p4HZmf/9zRYhdqYTm8d7EehrC7Xks5RoRKIuJwraakx5dePhv8yHOKZBvmtZuaZi2hoO1n5KREtwsICkwZVMFatV6nbzTvvTc+fzaxx7wk2LrDPtKRjNcGLzMLZVTt1WOi4ZlqAiG/eGB7iGYc0TmacZEISDQUSV6k+KQrOtNDLNY9q4xbade7qyfhZzZrQw8mltRD2+YIIKUsKncMWXM2hOyPoZnBuuWy88fgIzzxMb8fNOCXvjIv9wr2tWT1bACF15RxB7UZmfrj1ZHz67GaN5dFlZ1rLB305ZVqrpvrINa0lpEopiOPu7Uf3scLoMWhW5LrWpYpRxSrBtSi4uh1f8okOfmrGK5h15j6+vFbWEFqnJk8LD4vDYXHKoNsXpY76V/729GgVWgPefTJI10cVB9Nivj6yIwZaGVcWC4S6CSUQ0Iezs9NVzJq60e6+afuWCHceVdvNde/pib5IM47z+aMJVhqjC79iZ8zCXrgKyTajGhXzyMYv1kNrty9vZ+dugX3t6uxsNbvk+t5gcSUvUp9UazcSmLp29SvXJFcXS5PwyT+er0gL7vLurL5Yqqgqr06qC8bMPIJNfjBpPiNRSPO193lFWuPjr820foj1URZvSrJCptksoK8alK1N7yAOh2+fPFiRFp67sBlT07yjCFacCqwTKLMmvUUxKrr6NL/9Ho1XNOv4pV6v7kWmalgtrKvUNeq8wFPtg4owiTBIhIHR30+OVqW1+9XDudRmcd1M9e2WzTBcNVLSTCML8kE1NtG8/uF8uqJZ41vNoDQiKz2/TNVPW2Zh2m9fNEzqMikM3zt+vCqt7d+zYK0bfHvF0+4FjtA2K7uXdIrm5psfrWzW5JNvHKkSWKv5BWkPSX+NYevFp169qiZEqLwfPB6tatbgV4dOC4dqEdTRcE4fUJs17SlWeqsbAHrfvP5oVbOmw9953JIN3QugGGXTTrMwbVq7UupinfMbn56uahZ+7mhNVcBEjFu0YkQMc0TZ9tdrpKXf8zLDvf7x4cpmTV9lLOgsLjsDFa8S53bhffpVvzItsQk4u373fGWz9r91j0v9K515r/NVrE9quW4Xg6cpAr5sHgvgvnX1eGWzTo4bw1plVTq+pC2I6CaC7eDerzq8WUtPPn50tjqt793zWmd1SYaQPaoot13JphG0tt4FEPu7Hz1Z2azzT/u2iIbax6oMP8LT/+gBwGgQL1Yw4cYwDJJHK5dEYOf335rrP9lqrzHSY6sNZLvjp6cWPFnNX//yRyubNf6kMWnLpCXjtYJvN6fskrhuylXsuaN7fnvlLI8Lf3yT1cJHbfX4krRGCwrALss3k57a8wtH7w//dWWzJjedTU3TtIuxsOCZLu8+dlT/fIVEfDiTu6v71p/8k+g/cutYXnRNgX3KF+0h78OHLdHvvLO6b90WkxR8VqTV2qfTMczTUmH5e0dhFv7e360eift/0Et95fk8nuZqa3HY7a70GcJEbxDzV95c3a7Pm42FS1XKRsayGPp/ldAe6qNe+oUAAAAASUVORK5CYII=";
-const USED={brokewhy:['brokewhy','#3d74ff'],leakwhy:['leakwhy','#ff5b2b'],compass:['COMPASS','#12b067'],nudge:['Nudge','#ffd12e'],vyron:['VYRON','#fff'],parapo:['ParaPo','#ff4450'],paul:['St. Paul Pet Clinic','#ff8fb0'],play:['Playventory','#a98bff'],able:['PLAYABLE','#9a9a9a']};
-const TOOLS=[['Web','Laravel, ASP.NET Core, JavaScript, Alpine.js, Tailwind CSS',['compass','vyron','paul','play','able']],['Mobile','Kotlin, Jetpack Compose, Room',['nudge']],['Developer tools','Python, Git, tree-sitter',['brokewhy','leakwhy']],['Data','PostgreSQL, MySQL, SQL',['compass','vyron','paul','parapo']],['AI features','Groq API',['vyron','nudge']],['Shipping','Docker, Render, GitHub Actions',['compass','vyron','brokewhy']],['Languages','PHP, JavaScript, Python, Kotlin, C#, Java',[]],['Beginner, still learning','React, TypeScript, Node.js, Express, WebSocket',['parapo']]];
+const USED={brokewhy:['brokewhy','#3d74ff'],leakwhy:['leakwhy','#ff5b2b'],fixwhy:['fixwhy','#19c37d'],compass:['COMPASS','#12b067'],nudge:['Nudge','#ffd12e'],vyron:['VYRON','#fff'],parapo:['ParaPo','#ff4450'],paul:['St. Paul Pet Clinic','#ff8fb0'],play:['Playventory','#a98bff'],able:['PLAYABLE','#9a9a9a']};
+const TOOLS=[['Web','Laravel, ASP.NET Core, JavaScript, Alpine.js, Tailwind CSS',['compass','vyron','paul','play','able']],['Mobile','Kotlin, Jetpack Compose, Room',['nudge']],['Developer tools','Python, Git, tree-sitter',['brokewhy','leakwhy','fixwhy']],['Data','PostgreSQL, MySQL, SQL',['compass','vyron','paul','parapo']],['AI features','Groq API',['vyron','nudge']],['Shipping','Docker, Render, GitHub Actions',['compass','vyron','brokewhy']],['Languages','PHP, JavaScript, Python, Kotlin, C#, Java',[]],['Beginner, still learning','React, TypeScript, Node.js, Express, WebSocket',['parapo']]];
 $('#toolrows').innerHTML=TOOLS.map(([n,w,u])=>`<div><b>${n}</b><div><p>${w}</p>${u.length?`<span>${u.map(k=>`<i style="--c:${USED[k][1]}">${USED[k][0]}</i>`).join('')}</span>`:''}</div></div>`).join('');
 
 /* ---------- small things ---------- */
@@ -512,22 +527,33 @@ leakwhy:{say:'A login page prints each student number to the console. Who put th
 'git blame':[['dim','line 7 of auth.py'],L`34e6f45  2026-06-11  print(`,'',['red','34e6f45  "Reformat with black"'],['dim','It only changed the spacing. It did not start the leak.']],
 'leakwhy scan':[['red','MEDIUM  student_no -> console   auth.py:7'],{when:'*a7b65c1  2026-04-10',why:'diagnostic: "Debug login error for transferees, see #212"',now:'closed by 925fcb9: "Fixes #212: pad old student numbers with zeros"',advice:'REMOVE. Added for debugging in a7b65c1. Issue #212 was closed by 925fcb9.'},'',['red','MEDIUM  student.full_name, student.phone -> network   notify.py:6'],{when:'*0ff34df  2026-06-30',why:'not stated: "update"',advice:'REVIEW. Commit 0ff34df does not say why this was added.'},'',['red','HIGH    grade, student.student_no -> log   records.py:11'],{when:'*6aa2681  2026-05-20',why:'required: "Record grade changes for the registrar audit"',advice:'MASK. Commit 6aa2681 says this record is required. Keep the event and hide the value.'},'',['dim','3 leaks found in 32 lines.']],
 'git show a7b65c1':[['blue','a7b65c1  Debug login error for transferees, see #212'],'',L`  def login(student_no, password, db):`,['add',L`+     print("login attempt", student_no)`],L`      user = db.find(student_no)`,'',['dim','There it is. It was added to find a bug, the bug was fixed, and the print stayed.']],
-help:['cat auth.py        see the code','git blame          who touched the line last','leakwhy scan       where it leaks, and why','git show a7b65c1   the change itself','clear              start over']}}};
+help:['cat auth.py        see the code','git blame          who touched the line last','leakwhy scan       where it leaks, and why','git show a7b65c1   the change itself','clear              start over']}},
+fixwhy:{say:'The checkout of a small shop crashes when there is no voucher. Run the test, ask git blame, then put fixwhy in front of the test. You decide if the fix stays.',note:'The output is real, recorded from fixwhy 0.1.0 on its demo project and shortened.',short:{'git show':'git show 115c2b4',fixwhy:'fixwhy pytest'},run:{
+get pytest(){return fixed?[['ok','2 passed'],'',['dim','Same test, same command. It works again.']]:[L`cart.py:11: in discount`,L`    return float(rate)`,['red',L`TypeError: float() argument must be a string or a real number, not 'NoneType'`],'',['red','1 failed, 1 passed']]},
+'git blame':[['dim','line 11 of cart.py'],L`359e460  2026-12-15      return float(rate)`,'',['red','359e460  "Always use decimals"'],['dim','It was the last to touch this line. The bug is older than that.']],
+get 'fixwhy pytest'(){return fixed?[FINE]:[{'1 fails':"TypeError: float() argument must be a string or a real number, not 'NoneType', at cart.py:11",'2 cause':'*115c2b4  2026-12-10  "Clean up the vouchers"'},['dim','proved: it works before this commit and fails since it'],{'3 fix':'puts back 2 lines that 115c2b4 removed'},'',L`   def discount(code):`,L`       rate = VOUCHERS.get(code)`,['add',L`+      if rate is None:`],['add',L`+          return 0`],L`       return float(rate)`,'',{'4 proof':'the command works now, and 2 tests pass'},'',['you','Apply this fix? [y/N]']]},
+'git show 115c2b4':[['blue','115c2b4  Clean up the vouchers'],'',L`  def discount(code):`,L`      rate = VOUCHERS.get(code)`,['del',L`-     if rate is None:`],['del',L`-         return 0`],L`      return rate`,'',['dim','There it is. Two lines were cleaned up that were still needed.']],
+get 'git diff'(){return fixed?[['dim','cart.py'],L`       rate = VOUCHERS.get(code)`,['add',L`+      if rate is None:`],['add',L`+          return 0`],L`       return float(rate)`]:[['dim','Nothing has changed yet.']]},
+help:['pytest             see it fail','git blame          who touched the line last','fixwhy pytest      find the cause and the fix','git show 115c2b4   the commit that broke it','git diff           what changed in your files','clear              start over']}}};
+let fixed=false,ask=false;const FINE=['ok','The command works. There is nothing to fix.'];
 let tool='brokewhy';const out=$('#out');let job=0;
-const pickTool=(t,first=true)=>{tool=t;job++;const D=TRY[t];$$('.tabs button').forEach(b=>{const on=b.dataset.t===t;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1});$('#term').setAttribute('aria-labelledby','t-'+t);$('#trytext').textContent=D.say;$('#trynote').textContent=D.note;$('#cmds').innerHTML=Object.keys(D.run).slice(0,4).map(c=>`<button type="button" data-c="${c}" aria-pressed="false">${c}</button>`).join('');out.replaceChildren();if(first)run(Object.keys(D.run)[0])};
+const pickTool=(t,first=true)=>{tool=t;job++;fixed=ask=false;const D=TRY[t];$$('.tabs button').forEach(b=>{const on=b.dataset.t===t;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1});$('#term').setAttribute('aria-labelledby','t-'+t);$('#trytext').textContent=D.say;$('#trynote').textContent=D.note;$('#cmds').innerHTML=Object.keys(D.run).slice(0,4).map(c=>`<button type="button" data-c="${c}" aria-pressed="false">${c}</button>`).join('');out.replaceChildren();if(first)run(Object.keys(D.run)[0])};
 $('.tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&b.dataset.t!==tool)pickTool(b.dataset.t)});
-$('.tabs').addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();pickTool(tool==='brokewhy'?'leakwhy':'brokewhy');$('#t-'+tool).focus()}});
+$('.tabs').addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();const k=Object.keys(TRY);pickTool(k[(k.indexOf(tool)+(e.key==='ArrowLeft'?k.length-1:1))%k.length]);$('#t-'+tool).focus()}});
 $$('[data-try]').forEach(a=>a.addEventListener('click',()=>{if(a.dataset.try!==tool)pickTool(a.dataset.try)}));
 const put=(t,k)=>{const d=document.createElement('div');if(k)d.className=k;d.textContent=t;out.append(d);return d};
 const pause=ms=>new Promise(r=>setTimeout(r,calm?0:ms));
-const run=async(raw,type)=>{const cmd=raw.trim().replace(/\s+/g,' ');if(!cmd)return;const other=tool==='brokewhy'?'leakwhy':'brokewhy';if(cmd.split(' ')[0]===other)pickTool(other,false);const me=++job;
- if(cmd==='clear'){out.replaceChildren();return}
+const run=async(raw,type)=>{const cmd=raw.trim().replace(/\s+/g,' ');if(!cmd)return;const other=cmd.split(' ')[0];if(other!==tool&&Object.hasOwn(TRY,other))pickTool(other,false);const me=++job;$('.yn')?.remove();
+ if(ask){ask=false;const y=/^y(es)?$/i.test(cmd);if(y||/^no?$/i.test(cmd)){out.lastChild.textContent='Apply this fix? [y/N] '+(y?'y':'n');fixed=y;put('');for(const l of y?[['ok','Applied. Read it with git diff before you commit.'],'',['dim','Now run pytest again.']]:[['dim','Nothing was changed. It waits for a yes.']])typeof l==='string'?put(l):put(l[1],l[0]);out.scrollTop=1e6;return}}
+ if(cmd==='clear'){out.replaceChildren();fixed=false;return}
  if(out.children.length)put('');const head=put('$ ','you');$$('#cmds button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===cmd));
  if(type&&!calm)for(const ch of cmd){if(me!==job){head.textContent='$ '+cmd;return}head.textContent+=ch;out.scrollTop=1e6;await pause(28)}else head.textContent='$ '+cmd;
  const {run:RUN,short}=TRY[tool],k=Object.hasOwn(short,cmd)?short[cmd]:cmd.startsWith('git blame')?'git blame':cmd,res=Object.hasOwn(RUN,k)?RUN[k]:[['dim','This demo only knows a few commands. Type help to see them.']];
  await pause(260);const top=head.offsetTop-out.offsetTop-14;
  for(const l of res){if(me!==job)return;if(typeof l==='string')put(l);else if(Array.isArray(l))put(l[1],l[0]);else for(const [a,b] of Object.entries(l)){if(me!==job)return;const d=put('','kv'),i=document.createElement('i'),v=document.createElement('span');i.textContent=a;v.textContent=b.replace(/^\*/,'');if(b[0]==='*')v.className='blue';d.append(i,v);out.scrollTop=top;await pause(55)}
-  out.scrollTop=top;await pause(45)}};
+  out.scrollTop=top;await pause(45)}
+ if(me===job&&k==='fixwhy pytest'&&!fixed){ask=true;const d=document.createElement('div');d.className='yn';d.innerHTML='<button type="button" data-y="y">y, apply it</button><button type="button" data-y="n">n</button>';out.append(d);out.scrollTop=1e6}};
+out.addEventListener('click',e=>{const b=e.target.closest('[data-y]');if(b){run(b.dataset.y);out.focus({preventScroll:true})}});
 $('#cmds').addEventListener('click',e=>{const b=e.target.closest('button');if(b)run(b.dataset.c,true)});
 const hist=[];let hi=0;
 $('#tform').addEventListener('submit',e=>{e.preventDefault();const v=$('#tin').value;if(v.trim()){hist.push(v);hi=hist.length}$('#tin').value='';run(v)});
@@ -537,7 +563,7 @@ pickTool('brokewhy');
 
 const big=()=>{if(!calm)$('#hero').style.setProperty('--s',Math.min(700,Math.max(0,scrollY))*(innerWidth<=760?.16:.3))};
 addEventListener('scroll',big,{passive:true});big();
-const bars=$$('.chart b');if(!calm){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){bars.forEach((b,i)=>b.animate([{width:0},{width:b.style.width}],{duration:1100,delay:i*140,easing:'cubic-bezier(.16,1,.3,1)',fill:'backwards'}));io.disconnect()}}),{threshold:.6});io.observe($('.chart'))}
+if(!calm){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){io.unobserve(e.target);e.target.querySelectorAll('b').forEach((b,i)=>b.animate([{width:0},{width:b.style.width}],{duration:1100,delay:i*140,easing:'cubic-bezier(.16,1,.3,1)',fill:'backwards'}))}}),{threshold:.6});$$('.chart').forEach(c=>io.observe(c))}
 
 
 /* take a break: one field of dots, three things to do with it */
@@ -614,10 +640,11 @@ const heart=g=>{g.beginPath();g.moveTo(50,91);g.bezierCurveTo(20,68,4,50,4,31);g
 const half=l=>g=>{g.save();g.beginPath();g.moveTo(50,0);g.lineTo(50,18);g.bezierCurveTo(74,34,68,50,50,55);g.bezierCurveTo(32,60,30,78,50,92);g.lineTo(50,100);const e=l?0:100;g.lineTo(e,100);g.lineTo(e,0);g.closePath();g.clip();heart(g);g.fill();g.restore()};
 const beat=T=>{const t=T%1.9;return .055*Math.exp(-((t-.25)**2)/.006)+.04*Math.exp(-((t-.55)**2)/.009)};
 const spin=(u,v,a,x,y)=>{const c=Math.cos(a),s=Math.sin(a);return[x+(u-x)*c-(v-y)*s,y+(u-x)*s+(v-y)*c]};
+const hook=p=>g=>{g.beginPath();if(p)g.rect(53,-5,60,37);else{g.rect(-5,-5,55,110);g.rect(50,35,60,70)}g.clip();g.lineWidth=17;g.beginPath();g.moveTo(25,31);g.bezierCurveTo(25,2,77,4,76,32);g.bezierCurveTo(75,47,50,45,50,59);g.stroke()};
 const SIGNS={
- why:{go:['brokewhy','leakwhy'],ink:['#2b3bff','#ff5b2b'],
-  parts:[sheet(g=>{g.lineWidth=17;g.beginPath();g.moveTo(25,31);g.bezierCurveTo(25,2,77,4,76,32);g.bezierCurveTo(75,47,50,45,50,59);g.stroke()}),sheet(g=>{g.beginPath();g.moveTo(50,73);g.bezierCurveTo(55,81,60,85,60,90);g.arc(50,89.5,9.6,0,Math.PI);g.bezierCurveTo(40,85,45,81,50,73);g.fill()})],
-  at:[(u,v,T)=>spin(u,v,Math.sin(T*.9)*.05,.5,.64),(u,v,T)=>{const t=T%2.6,h=t<1.1?Math.abs(Math.sin(t/1.1*Math.PI*2))*.05*(1.2-t):0;return[u,v+h]}]},
+ why:{go:['brokewhy','leakwhy','fixwhy'],ink:['#2b3bff','#ff5b2b','#12b76a'],
+  parts:[sheet(hook(0)),sheet(g=>{g.beginPath();g.moveTo(50,73);g.bezierCurveTo(55,81,60,85,60,90);g.arc(50,89.5,9.6,0,Math.PI);g.bezierCurveTo(40,85,45,81,50,73);g.fill()}),sheet(hook(1))],
+  at:[(u,v,T)=>spin(u,v,Math.sin(T*.9)*.05,.5,.64),(u,v,T)=>{const t=T%2.6,h=t<1.1?Math.abs(Math.sin(t/1.1*Math.PI*2))*.05*(1.2-t):0;return[u,v+h]},(u,v,T)=>{const t=T%5.2,q=x=>x*x*(3-2*x),o=q(Math.min(1,Math.max(0,(t-3)/.5)))*(1-q(Math.min(1,Math.max(0,(t-4.3)/.32))));const[a,b]=spin(u,v,Math.sin(T*.9)*.05,.5,.64);return spin(a-.1*o,b+.035*o,-.5*o,.68,.18)}]},
  care:{go:['compass','stpaul'],ink:['#007a42','#ff9db7'],parts:[sheet(half(true)),sheet(half(false))],
   at:[0,1].map(i=>(u,v,T)=>{const k=1+beat(T)-.02;return[.5+(u-.5)/k,.5+(v-.5)/k]})},
  day:{go:['nudge','vyron','parapo'],ink:['#ffc400','#0a0a0a','#e0111f'],

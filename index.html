@@ -349,6 +349,30 @@ main{margin-left:var(--side)}
 </section>
 
 <style>
+.fun{border-top:1px solid var(--line);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:36px clamp(28px,5vw,80px);align-items:center}
+.fun .modes{display:flex;gap:26px;margin-top:30px}.fun .modes button{min-height:48px;font-family:"Geist Mono",ui-monospace,Menlo,monospace;font-size:clamp(20px,1.7vw,24px);letter-spacing:-.05em;color:var(--soft);border-bottom:5px solid transparent;transition:color .2s,border-color .2s}.fun .modes [aria-selected=true]{color:var(--ink);border-color:var(--c)}
+.fun .tell{margin-top:22px;font-size:clamp(18px,1.5vw,21px);line-height:1.45;max-width:22em;min-height:4.4em}
+.fun .acts{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:22px;min-height:112px;align-content:flex-start}.fun .acts .btn{min-height:50px}
+.fun .ink{display:flex;gap:4px;width:100%;margin-left:-9px}.fun .ink button{width:44px;height:44px;display:grid;place-items:center}.fun .ink i{width:26px;height:26px;border-radius:50%;background:var(--k);transition:transform .2s,box-shadow .2s}.fun .ink [aria-pressed=true] i{transform:scale(.8);box-shadow:0 0 0 4px #fff,0 0 0 7px var(--ink)}
+.fun canvas{display:block;width:100%;aspect-ratio:1;max-width:620px;justify-self:end;touch-action:none;cursor:crosshair;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}.fun canvas.tap{touch-action:manipulation;cursor:pointer}
+@media(max-width:1000px){.fun{grid-template-columns:minmax(0,1fr);gap:22px}.fun canvas{justify-self:center;width:min(100%,520px)}.fun .tell{min-height:0}.fun .acts{min-height:0}}
+</style>
+<section class="band fun" id="break" aria-labelledby="h-break">
+  <div>
+    <h2 id="h-break">Take a break</h2>
+    <div class="modes" role="tablist" aria-label="Choose something to play with">
+      <button type="button" role="tab" id="f-draw" data-f="draw" aria-controls="dots" aria-selected="true" style="--c:#2b3bff">Draw</button>
+      <button type="button" role="tab" id="f-beat" data-f="beat" aria-controls="dots" aria-selected="false" tabindex="-1" style="--c:#ffd12e">Beat</button>
+      <button type="button" role="tab" id="f-snake" data-f="snake" aria-controls="dots" aria-selected="false" tabindex="-1" style="--c:#007a42">Snake</button>
+    </div>
+    <p class="tell" id="ftell" role="status"></p>
+    <div class="acts" id="facts"></div>
+  </div>
+  <canvas id="dots" role="application" tabindex="0" aria-labelledby="f-draw"></canvas>
+</section>
+
+
+<style>
 .tools{background:var(--ink);color:#fff}
 .tools h2{max-width:14em}
 .tools .rows{border-color:#fff}.tools .rows>*{border-color:#3a3a3a;grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
@@ -515,6 +539,74 @@ const big=()=>{if(!calm)$('#hero').style.setProperty('--s',Math.min(700,Math.max
 addEventListener('scroll',big,{passive:true});big();
 const bars=$$('.chart b');if(!calm){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){bars.forEach((b,i)=>b.animate([{width:0},{width:b.style.width}],{duration:1100,delay:i*140,easing:'cubic-bezier(.16,1,.3,1)',fill:'backwards'}));io.disconnect()}}),{threshold:.6});io.observe($('.chart'))}
 
+
+/* take a break: one field of dots, three things to do with it */
+{const cv=$('#dots'),g=cv.getContext('2d'),tell=$('#ftell'),acts=$('#facts');let W=0,mode='',M=null,cur=null;
+const box=()=>{const k=Math.min(2,devicePixelRatio||1);W=cv.clientWidth;cv.width=cv.height=W*k;g.setTransform(k,0,0,k,0,0);M&&M.paint()};
+const dot=(x,y,r,c)=>{g.fillStyle=c;g.beginPath();g.arc(x,y,r,0,6.2832);g.fill()};
+const ring=(x,y,r)=>{g.strokeStyle='#2b4bff';g.lineWidth=3;g.beginPath();g.arc(x,y,r,0,6.2832);g.stroke()};
+const btn=(a,t,line)=>`<button type="button" class="btn${line?' line':''}" data-a="${a}">${t}</button>`;
+const INK=['#0a0a0a','#2b3bff','#e0111f','#007a42','#ffc400','#ff8fb0'],NAMES=['Black','Blue','Red','Green','Yellow','Pink'];
+
+const draw=()=>{const N=30;let ink=1,fresh=true,rub=false,last=null,P=new Map();
+ const put=(c,r,v,k)=>{if(c<0||r<0||c>=N||r>=N)return;const i=r*N+c,o=P.get(i);if(rub){P.delete(i);return}if(!o||o[1]!==k||o[0]<v)P.set(i,[o&&o[1]===k?Math.max(o[0],v):v,k])};
+ const stamp=(x,y,k=INK[ink])=>{for(let r=Math.floor(y)-2;r<=y+2;r++)for(let c=Math.floor(x)-2;c<=x+2;c++){const d=Math.hypot(c+.5-x,r+.5-y);if(d<1.9)put(c,r,d<.8?.47:d<1.35?.34:.2,k)}};
+ const line=(a,b,k)=>{const n=Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1])*3)||1;for(let i=0;i<=n;i++)stamp(a[0]+(b[0]-a[0])*i/n,a[1]+(b[1]-a[1])*i/n,k)};
+ for(let a=.25;a<Math.PI-.2;a+=.05)stamp(15+Math.cos(a)*8.5,14+Math.sin(a)*8.5,'#2b3bff');line([11,9.5],[11,11.5],'#0a0a0a');line([19,9.5],[19,11.5],'#0a0a0a');
+ const ui=()=>{acts.innerHTML=`<div class="ink" role="group" aria-label="Color">${INK.map((c,i)=>`<button type="button" data-a="k${i}" aria-pressed="${!rub&&i===ink}" aria-label="${NAMES[i]}" style="--k:${c}"><i></i></button>`).join('')}</div>${btn('rub',rub?'Erasing':'Erase',!rub)}${btn('clear','Clear',1)}${btn('save','Save picture',1)}`};
+ const at=e=>[e.x/W*N,e.y/W*N],begin=()=>{if(fresh){fresh=false;P.clear()}};
+ tell.textContent='Draw something. The smile goes away when you start.';ui();
+ return{paint(){g.clearRect(0,0,W,W);const s=W/N;for(let r=0;r<N;r++)for(let c=0;c<N;c++){const q=P.get(r*N+c);dot((c+.5)*s,(r+.5)*s,s*(q?q[0]:.09),q?q[1]:'#b9b9b9')}if(cur)ring((cur[0]+.5)*s,(cur[1]+.5)*s,s*.8)},
+  down(e){begin();last=at(e);stamp(...last);this.paint()},move(e){if(!last)return;const q=at(e);line(last,q);last=q;this.paint()},up(){last=null},size:[N,N],press(){begin();stamp(cur[0]+.5,cur[1]+.5);this.paint()},
+  act(a){if(a[0]==='k'){ink=+a[1];rub=false}if(a==='rub')rub=!rub;if(a==='clear'){P.clear();fresh=false}
+   if(a==='save'){const o=document.createElement('canvas'),z=1200;o.width=o.height=z;const x=o.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,z,z);const s=z/N;for(const [i,[v,k]] of P){x.fillStyle=k;x.beginPath();x.arc((i%N+.5)*s,(Math.floor(i/N)+.5)*s,s*v,0,6.2832);x.fill()}o.toBlob(b=>{const l=document.createElement('a');l.href=URL.createObjectURL(b);l.download='dots.png';l.click();setTimeout(()=>URL.revokeObjectURL(l.href),4000)});return}
+   ui();acts.querySelector(`[data-a="${a}"]`)?.focus({preventScroll:true});this.paint()}}};
+
+let ac=null;
+const beat=()=>{const C=8,R=7,HUE=['#2b3bff','#2b3bff','#2b3bff','#2b3bff','#2b3bff','#ffc400','#0a0a0a'],HZ=[659.3,587.3,523.3,440,392];let on=new Set(['3,0','1,2','2,3','3,4','0,6','4,7','6,0','6,4','5,2','5,6','6,5']),step=-1,t=0,next=0,playing=false,hit=new Map(),drag=null;
+ const ui=()=>{acts.innerHTML=btn('play',playing?'Stop':'Play')+btn('mix','Surprise me',1)+btn('clear','Clear',1)};
+ const env=(n,v,at,d)=>{const a=ac.createGain();a.gain.setValueAtTime(0,at);a.gain.linearRampToValueAtTime(v,at+.006);a.gain.exponentialRampToValueAtTime(.0008,at+d);n.connect(a).connect(ac.destination);n.start(at);n.stop(at+d+.02)};
+ const sound=(r,at)=>{if(r<5){const o=ac.createOscillator();o.type='triangle';o.frequency.value=HZ[r];env(o,.16,at,.5)}else if(r===6){const o=ac.createOscillator();o.frequency.setValueAtTime(150,at);o.frequency.exponentialRampToValueAtTime(44,at+.12);env(o,.5,at,.28)}else{const n=ac.createBufferSource(),b=ac.createBuffer(1,ac.sampleRate*.06,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;n.buffer=b;const f=ac.createBiquadFilter();f.type='highpass';f.frequency.value=7000;n.connect(f);const a=ac.createGain();a.gain.setValueAtTime(.12,at);a.gain.exponentialRampToValueAtTime(.0008,at+.05);f.connect(a).connect(ac.destination);n.start(at)}};
+ const wake=()=>{ac??=new(window.AudioContext||window.webkitAudioContext)();if(ac.state!=='running')ac.resume()};
+ const loop=()=>{while(next<ac.currentTime+.12){const s=(step+1)%C;step=s;for(let r=0;r<R;r++)if(on.has(r+','+s)){sound(r,Math.max(next,ac.currentTime));hit.set(r+','+s,performance.now())}next+=.2;if(calm)me.paint();else requestAnimationFrame(anim)}};
+ const anim=()=>{if(mode!=='beat')return;me.paint();if([...hit.values()].some(v=>performance.now()-v<260))requestAnimationFrame(anim)};
+ const stop=()=>{clearInterval(t);playing=false;step=-1};
+ const cell=e=>{const s=W/C,o=(W-s*R)/2,c=Math.floor(e.x/s),r=Math.floor((e.y-o)/s);return c<0||r<0||c>=C||r>=R?null:[c,r]};
+ const flip=(c,r)=>{const k=r+','+c;on.has(k)?on.delete(k):on.add(k);if(on.has(k)&&!playing){wake();sound(r,ac.currentTime+.01);hit.set(k,performance.now());if(!calm)requestAnimationFrame(anim)}me.paint()};
+ const me={paint(){g.clearRect(0,0,W,W);const s=W/C,o=(W-s*R)/2,now=performance.now();for(let r=0;r<R;r++)for(let c=0;c<C;c++){const k=r+','+c,y=on.has(k),p=hit.has(k)?Math.max(0,1-(now-hit.get(k))/240):0;if(c===step)dot((c+.5)*s,o+(r+.5)*s,s*.47,'#efefef');dot((c+.5)*s,o+(r+.5)*s,s*(y?.33+(calm?0:.12*p):.09),y?HUE[r]:'#a9a9a9')}if(cur)ring((cur[0]+.5)*s,o+(cur[1]+.5)*s,s*.46)},
+  down(e){const q=cell(e);if(q)flip(...q)},move(){},up(){},size:[C,R],press(){flip(...cur)},
+  act(a){if(a==='play'){if(playing)stop();else{wake();playing=true;step=-1;next=ac.currentTime+.08;t=setInterval(loop,40)}}if(a==='clear')on.clear();if(a==='mix'){on.clear();for(let c=0;c<C;c++){if(Math.random()<.72)on.add(Math.floor(Math.random()*5)+','+c);if(c%4===0||Math.random()<.14)on.add('6,'+c);if(c%2===0&&Math.random()<.75)on.add('5,'+c)}}ui();acts.querySelector(`[data-a="${a}"]`)?.focus({preventScroll:true});this.paint()},
+  rest(){if(playing){stop();ui();this.paint()}},end:stop};
+ tell.textContent='Tap the dots to place notes, then press Play. Yellow is the hat, black is the drum. Turn your sound on.';ui();return me};
+
+const snake=()=>{const N=17;let s,d,q,food,t=0,state='ready',from=null,best=0;try{best=+localStorage.getItem('snake')||0}catch{}
+ const ui=()=>{acts.innerHTML=state==='on'?btn('pause','Pause',1):btn('go',state==='paused'?'Continue':state==='over'?'Play again':'Start')};
+ const say=()=>{const n=s.length-4;tell.textContent=state==='over'?`You ate ${n}. ${n&&n>=best?'That’s your best.':`Your best is ${best}.`}`:state==='ready'?'Swipe on the dots, or use the arrow keys. You can go through the walls, just don’t bite yourself.':`${n} eaten${best?`, best ${best}`:''}.`};
+ const feed=()=>{do food=[Math.floor(Math.random()*N),Math.floor(Math.random()*N)];while(s.some(p=>p[0]===food[0]&&p[1]===food[1]))};
+ const reset=()=>{s=[[8,8],[7,8],[6,8],[5,8]];d=[1,0];q=[];feed()};
+ const tick=()=>{if(q.length)d=q.shift();const h=[(s[0][0]+d[0]+N)%N,(s[0][1]+d[1]+N)%N],eat=h[0]===food[0]&&h[1]===food[1];if(s.slice(0,eat?undefined:-1).some(p=>p[0]===h[0]&&p[1]===h[1])){halt();state='over';const n=s.length-4;if(n>best){best=n;try{localStorage.setItem('snake',n)}catch{}}say();ui();return me.paint()}s.unshift(h);if(eat){feed();say();halt();run()}else s.pop();me.paint()};
+ const run=()=>{t=setInterval(tick,Math.max(85,165-s.length*2.500))},halt=()=>clearInterval(t);
+ const go=()=>{if(state==='over')reset();state='on';halt();run();say();ui()};
+ const turn=(x,y)=>{const l=q.at(-1)||d;if(state==='over')return;if(state!=='on')go();if(x===-l[0]&&y===-l[1]||x===l[0]&&y===l[1])return;if(q.length<3)q.push([x,y])};
+ const me={paint(){g.clearRect(0,0,W,W);const z=W/N,on=new Map(s.map((p,i)=>[p[1]*N+p[0],i]));for(let r=0;r<N;r++)for(let c=0;c<N;c++){const i=on.get(r*N+c),f=food[0]===c&&food[1]===r;dot((c+.5)*z,(r+.5)*z,z*(i===0?.5:i!==undefined?.46-.18*i/s.length:f?.4:.08),i!==undefined?(state==='over'?'#8d8d8d':i?'#007a42':'#00522c'):f?'#e0111f':'#b9b9b9')}},
+  down(e){from=[e.x,e.y]},move(e){if(!from)return;const x=e.x-from[0],y=e.y-from[1];if(Math.max(Math.abs(x),Math.abs(y))<22)return;from=[e.x,e.y];Math.abs(x)>Math.abs(y)?turn(Math.sign(x),0):turn(0,Math.sign(y))},up(){from=null},arrow:turn,press(){state==='on'?this.rest():go()},
+  act(a){if(a==='go'){go();cv.focus({preventScroll:true})}if(a==='pause')this.rest()},rest(){if(state==='on'){halt();state='paused';ui()}},end:halt};
+ reset();say();ui();return me};
+
+const open=m=>{M?.end?.();cur=null;mode=m;$$('.fun .modes button').forEach(b=>{const on=b.dataset.f===m;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1});cv.setAttribute('aria-labelledby','f-'+m);cv.classList.toggle('tap',m==='beat');M={draw,beat,snake}[m]();M.paint()};
+const tabs=$('.fun .modes');tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(b&&b.dataset.f!==mode)open(b.dataset.f)});
+tabs.addEventListener('keydown',e=>{const k={ArrowRight:1,ArrowLeft:2}[e.key];if(!k)return;e.preventDefault();const a=['draw','beat','snake'];open(a[(a.indexOf(mode)+k)%3]);$('#f-'+mode).focus()});
+acts.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b)M.act(b.dataset.a)});
+const pt=e=>{const r=cv.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}};
+cv.addEventListener('pointerdown',e=>{if(e.button)return;cur=null;if(mode!=='beat')cv.setPointerCapture(e.pointerId);if(mode==='beat'&&e.pointerType!=='mouse')return;M.down(pt(e))});
+cv.addEventListener('click',e=>{if(mode==='beat'&&e.pointerType&&e.pointerType!=='mouse')M.down(pt(e))});
+cv.addEventListener('pointermove',e=>{for(const v of e.getCoalescedEvents?.().length?e.getCoalescedEvents():[e])M.move(pt(v))});
+for(const n of['pointerup','pointercancel'])cv.addEventListener(n,()=>M.up());
+cv.addEventListener('keydown',e=>{const a={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]}[e.key],go=e.key===' '||e.key==='Enter';if(!a&&!go)return;e.preventDefault();if(M.arrow&&a)return M.arrow(...a);if(M.size){const [c,r]=M.size;if(!cur)cur=[c>>1,r>>1];else if(a)cur=[(cur[0]+a[0]+c)%c,(cur[1]+a[1]+r)%r]}if(go)M.press();M.paint()});
+cv.addEventListener('blur',()=>{if(cur){cur=null;M.paint()}});
+new ResizeObserver(box).observe(cv);
+new IntersectionObserver(e=>{if(!e[0].isIntersecting)M.rest?.()}).observe(cv);document.addEventListener('visibilitychange',()=>{if(document.hidden)M.rest?.()});
+open('draw')}
 
 /* signs: each group is drawn in dots, one colour for each project */
 const sheet=(draw)=>{const n=120,big=document.createElement('canvas');big.width=big.height=480;const g=big.getContext('2d');g.scale(4.8,4.8);g.fillStyle=g.strokeStyle='#000';g.lineCap='round';g.lineJoin='round';draw(g);const c=document.createElement('canvas');c.width=c.height=n;const x=c.getContext('2d',{willReadFrequently:true});x.imageSmoothingQuality='high';x.drawImage(big,0,0,n,n);const d=x.getImageData(0,0,n,n).data;return(u,v)=>{const i=Math.round(u*(n-1)),j=Math.round(v*(n-1));return i<0||j<0||i>=n||j>=n?0:d[(j*n+i)*4+3]/255}};

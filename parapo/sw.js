@@ -1,7 +1,7 @@
 // Opens ParaPo without a connection. Live data is never cached.
-const NAME = 'parapo-4';
+const NAME = 'parapo-5';
 const MAP = 'parapo-map';
-self.addEventListener('install', (e) => e.waitUntil(caches.open(NAME).then((c) => c.addAll(['./', './app.html', './driver.html', './config.js', './img/logo.svg', './img/icon-192.png', './app.webmanifest'])).then(() => self.skipWaiting())));
+self.addEventListener('install', (e) => e.waitUntil(caches.open(NAME).then((c) => c.addAll(['./', './app.html', './driver.html', './config.js', './img/logo.svg', './img/home-192.png', './app.webmanifest'])).then(() => self.skipWaiting())));
 self.addEventListener('activate', (e) => e.waitUntil(caches.keys().then((k) => Promise.all(k.filter((n) => n.startsWith('parapo-') && n !== NAME && n !== MAP).map((n) => caches.delete(n)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', (e) => {
   const u = new URL(e.request.url);
